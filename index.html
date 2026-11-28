@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel de cocina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm: a kitchen panel you read from across the room
+   IDEA the face of a good oven/kitchen timer: big digits, few buttons, one hot accent
+   PICTURE the big clock + today's weather strip (rain bars hour by hour)
+   COLOUR warm graphite ground, warm white ink, tomato accent for timers/alerts, rain blue
+   TYPE Sora (digits, titles) + Inter (text)
+   LAYOUT tablet landscape: clock+weather left 58%, today/timer/shortcuts right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#191816);--card:light-dark(#ffffff,#24221f);--ink:light-dark(#1d1b18,#f3efe8);--soft:light-dark(#6d665d,#a59d92);--line:light-dark(#e3ddd3,#33302b);--hot:#e8492f;--rain:light-dark(#2f7fd1,#5aa7f0);--sun:#f2b33d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{height:100%;display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:16px;padding:20px max(20px,env(safe-area-inset-right,0px)) 20px max(20px,env(safe-area-inset-left,0px))}
+.col{display:grid;gap:16px;align-content:stretch}
+.left{grid-template-rows:auto minmax(0,1fr) auto}
+.right{grid-template-rows:auto minmax(0,1fr) auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px}
+.clock{font:300 clamp(64px,11vw,132px)/1 Sora,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.date{font:600 20px/1.2 Sora,sans-serif;margin-top:6px;text-transform:capitalize}
+.wx{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:14px}
+.now{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.now svg{width:64px;height:64px;flex:none}
+.temp{font:600 52px/1 Sora,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.cond{font-size:17px}.cond small{display:block;color:var(--soft);font-size:14px}
+.tip{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--rain) 14%,transparent);font-weight:500}
+.tip.warm{background:color-mix(in srgb,var(--sun) 20%,transparent)}
+.tip.hot{background:color-mix(in srgb,var(--hot) 16%,transparent)}
+.tip b{font-weight:600}
+.hours{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;min-height:84px}
+.h{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;text-align:center;font-size:13px;color:var(--soft);gap:4px}
+.h .t{color:var(--ink);font-weight:600;white-space:nowrap}
+.bar{align-self:end;border-radius:6px 6px 3px 3px;background:var(--rain);min-height:3px;opacity:.85}
+.h.dry .bar{background:var(--line)}
+.h .lbl{white-space:nowrap}
+h2{font:600 18px/1.2 Sora,sans-serif;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h2 span{font:400 13px Inter,sans-serif;color:var(--soft)}
+.ev{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:0}
+.ev time{font:600 17px Sora,sans-serif;white-space:nowrap}
+.ev.tom time{color:var(--soft)}
+.ev small{display:block;color:var(--soft);font-size:13px}
+.timer{display:grid;grid-template-rows:auto auto auto;gap:10px;align-content:center}
+.tdisp{font:300 clamp(48px,7vw,76px)/1 Sora,sans-serif;letter-spacing:-.03em;text-align:center;white-space:nowrap}
+.timer.run .tdisp{color:var(--hot)}
+.timer.done{animation:flash 1s steps(2) infinite}
+@keyframes flash{50%{background:color-mix(in srgb,var(--hot) 30%,var(--card))}}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pill{min-height:48px;min-width:64px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:600}
+.pill:active{transform:scale(.97)}
+.pill.go{background:var(--hot);border-color:var(--hot);color:#fff}
+.pill:focus-visible,.short:focus-visible{outline:3px solid var(--rain);outline-offset:2px}
+.shorts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.short{display:flex;align-items:center;gap:10px;min-height:72px;padding:12px 14px;border-radius:22px;background:var(--card);border:1px solid var(--line);font:600 18px Sora,sans-serif}
+.short svg{width:28px;height:28px;flex:none}
+.short small{display:block;font:400 13px Inter,sans-serif;color:var(--soft)}
+.music{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px}
+.cover{width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,var(--hot),#7a2bd6);display:grid;place-items:center}
+.cover svg{width:44px;height:44px}
+.music.playing .cover svg{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.trk{font:600 17px/1.25 Sora,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.art{font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{height:5px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:#1ed760}
+.dev{font-size:13px;color:var(--soft);margin-top:6px;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;border-radius:999px;min-height:32px;padding:0 12px 0 10px}
+.dev::before{content:"";width:8px;height:8px;border-radius:50%;background:#1ed760}
+.ctl{display:flex;gap:6px;align-items:center}
+.ib{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;padding:0}
+.ib svg{width:22px;height:22px;fill:var(--ink)}
+.ib.big{width:60px;height:60px;background:var(--ink);border-color:var(--ink)}
+.ib.big svg{fill:var(--card);width:26px;height:26px}
+.ib:active{transform:scale(.95)}
+.ib:focus-visible{outline:3px solid var(--rain);outline-offset:2px}
+.vol{display:flex;flex-direction:column;gap:4px}
+.vol .ib{width:40px;height:34px;border-radius:10px;font-weight:600}
+.drow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}.drow .date{margin-top:0}
+.bin{display:none;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:color-mix(in srgb,var(--hot) 16%,transparent);font-weight:600;width:fit-content;max-width:100%}
+.bin.on{display:flex}
+.bin svg{width:22px;height:22px;flex:none;fill:var(--hot)}
+.bin button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--hot);color:#fff;font-weight:600}
+.dots{display:flex;gap:3px}.dot{display:block;width:14px;height:14px;border-radius:50%;border:2px solid var(--card)}
+.tip.warn{background:#f7d53a;color:#1d1b18}.tip.warn.orange{background:#f39a2b}.tip.warn.red{background:#d8342b;color:#fff}
+.tip.warn small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.nbin{display:none;margin-top:14px;color:#b0553f;font-size:18px}.nbin.on{display:block}
+.note{font-size:13px;color:var(--soft);margin:0}
+.nightbtn{position:fixed;right:14px;bottom:10px;border:0;background:none;color:var(--soft);font-size:13px;min-height:44px;padding:0 6px}
+.night{position:fixed;inset:0;background:#000;color:#8a8379;display:none;place-items:center;text-align:center;z-index:9}
+.night.on{display:grid}
+.night .clock{color:#8a8379;font-size:clamp(80px,16vw,200px)}
+.night p{margin:8px 0 0;font-size:16px;color:#5d5850}
+@media(max-width:760px){.music{grid-template-columns:56px minmax(0,1fr)}.cover{width:56px;height:56px}.ctl{grid-column:1/-1;justify-content:center}.shorts{grid-template-columns:minmax(0,1fr)}.app{grid-template-columns:minmax(0,1fr);height:auto}html,body{height:auto}.hours{grid-template-columns:repeat(6,minmax(0,1fr))}.h:nth-child(n+7){display:none}}
+@media(prefers-reduced-motion:reduce){.music.playing .cover svg{animation:none}.timer.done{animation:none;outline:4px solid var(--hot)}}
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="col left">
+    <div class="card">
+      <div class="clock" id="clock">--:--</div>
+      <div class="drow"><div class="date" id="date"></div>
+      <div class="bin" id="bin"><span class="dots" id="binDots"></span><span id="binTxt"></span><button id="binDone">Hecho</button></div></div>
+    </div>
+    <div class="card wx">
+      <div class="now">
+        <span id="wxIcon"></span>
+        <div class="temp" id="temp">--°</div>
+        <div class="cond"><span id="cond">Cargando el tiempo…</span><small id="feels"></small></div>
+      </div>
+      <div class="tip" id="tip">Revisando las próximas horas…</div>
+      <div class="hours" id="hours"></div>
+    </div>
+    <div class="card music" id="music">
+      <div class="cover"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#111"/><circle cx="22" cy="22" r="14" fill="none" stroke="#333" stroke-width="1"/><circle cx="22" cy="22" r="9" fill="none" stroke="#333" stroke-width="1"/><circle cx="22" cy="22" r="5" fill="#fff"/><circle cx="22" cy="22" r="1.5" fill="#111"/></svg></div>
+      <div>
+        <div class="trk" id="mTrk"></div>
+        <div class="art" id="mArt"></div>
+        <div class="prog"><i id="mProg"></i></div>
+        <button class="dev" id="mDev" aria-label="Cambiar altavoz"></button>
+      </div>
+      <div class="ctl">
+        <button class="ib" id="mPrev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+        <button class="ib big" id="mPlay" aria-label="Reproducir"><svg viewBox="0 0 24 24" id="mIco"><path d="M7 4v16l13-8z"/></svg></button>
+        <button class="ib" id="mNext" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+        <div class="vol"><button class="ib" id="vUp" aria-label="Subir volumen">+</button><button class="ib" id="vDn" aria-label="Bajar volumen">−</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="col right">
+    <div class="card">
+      <h2>Hoy y mañana <span>Calendario familiar</span></h2>
+      <div id="agenda"></div>
+      <p class="note">Eventos de ejemplo: aquí irá tu Google Calendar.</p>
+    </div>
+    <div class="card timer" id="timer">
+      <h2>Temporizador <span id="tState">Toca para sumar minutos</span></h2>
+      <div class="tdisp" id="tDisp">00:00</div>
+      <div class="row">
+        <button class="pill" data-add="1">+1</button>
+        <button class="pill" data-add="5">+5</button>
+        <button class="pill" data-add="10">+10</button>
+        <button class="pill" data-add="20">+20</button>
+      </div>
+      <div class="row">
+        <button class="pill go" id="tGo">Empezar</button>
+        <button class="pill" id="tReset">Reiniciar</button>
+      </div>
+    </div>
+    <div class="shorts">
+      <a class="short" href="https://keep.google.com/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h13l6 6v20H7z" fill="#f5b400"/><path d="M20 3v6h6z" fill="#c98f00"/><circle cx="16" cy="16" r="4.5" fill="#fff"/><rect x="14" y="20.5" width="4" height="3" rx="1" fill="#fff"/></svg>
+        <span>Compras<small>Keep</small></span>
+      </a>
+      <a class="short" href="https://claude.ai/artifact/6G9JCqL5F9jy3g94r6EkfY" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17h22a11 9 0 0 1-22 0z" fill="var(--hot)"/><rect x="3" y="15" width="26" height="3" rx="1.5" fill="var(--ink)"/><path d="M12 11c0-2 2-2 2-4M17 11c0-2 2-2 2-4" stroke="var(--soft)" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        <span>Recetas<small>De la semana</small></span>
+      </a>
+    </div>
+  </section>
+</main>
+<button class="nightbtn" id="nightBtn">Ver modo noche</button>
+<div class="night" id="night"><div><div class="clock" id="nClock">--:--</div><p class="nbin" id="nBin">Falta sacar la basura</p><p>Modo noche · toca para despertar</p></div></div>
+
+<script>
+{
+const LAT=53.29,LON=-6.37,NIGHT_FROM=22,NIGHT_TO=7;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtT=d=>d.toLocaleTimeString('es-IE',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Europe/Dublin'});
+const hourOf=d=>+d.toLocaleString('en-GB',{hour:'2-digit',hour12:false,timeZone:'Europe/Dublin'});
+
+/* Reloj y modo noche */
+let wakeUntil=0,forceNight=false;
+const BIN_FROM=15,DEMO=false;
+/* Greyhound 2026/27: recogida los viernes (antes de las 6:00). B = marrón + negro, G = verde */
+const BINS={'2026-11-27':'B','2026-12-04':'G','2026-12-11':'B','2026-12-18':'G','2026-12-26':'B','2027-01-02':'G','2027-01-08':'B','2027-01-15':'G','2027-01-22':'B','2027-01-29':'G','2027-02-05':'B','2027-02-12':'G','2027-02-19':'B','2027-02-26':'G','2027-03-05':'B','2027-03-12':'G','2027-03-19':'B','2027-03-26':'G','2027-04-02':'B','2027-04-09':'G','2027-04-16':'B','2027-04-23':'G','2027-04-30':'B','2027-05-07':'G','2027-05-14':'B','2027-05-21':'G','2027-05-28':'B','2027-06-04':'G','2027-06-11':'B','2027-06-18':'G','2027-06-25':'B','2027-07-02':'G','2027-07-09':'B','2027-07-16':'G','2027-07-23':'B','2027-07-30':'G','2027-08-06':'B','2027-08-13':'G','2027-08-20':'B','2027-08-27':'G','2027-09-03':'B','2027-09-10':'G','2027-09-17':'B','2027-09-24':'G','2027-10-01':'B','2027-10-08':'G','2027-10-15':'B','2027-10-22':'G','2027-10-29':'B'};
+const BIN_TXT={B:['Marrón y negro','<i class="dot" style="background:#8a5a2b"></i><i class="dot" style="background:#222"></i>'],G:['Verde (reciclaje)','<i class="dot" style="background:#2e9e44"></i>']};
+const dayKey=n=>n.toLocaleDateString('en-CA',{timeZone:'Europe/Dublin'});
+let binDone='';try{binDone=localStorage.getItem('binDone')||''}catch(e){}
+const tick=()=>{
+  const n=new Date();
+  $('clock').textContent=fmtT(n);$('nClock').textContent=fmtT(n);
+  $('date').textContent=n.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Dublin'});
+  const h=hourOf(n),isNight=h>=NIGHT_FROM||h<NIGHT_TO;
+  const tmr=dayKey(new Date(n.getTime()+864e5)),kind=BINS[tmr],binOn=!!kind&&h>=BIN_FROM&&binDone!==tmr;
+  $('bin').classList.toggle('on',binOn);
+  if(kind){$('binDots').innerHTML=BIN_TXT[kind][1];$('binTxt').textContent='Mañana: '+BIN_TXT[kind][0];$('nBin').textContent='Sacar el contenedor: '+BIN_TXT[kind][0].toLowerCase()}
+  $('nBin').classList.toggle('on',binOn);
+  $('night').classList.toggle('on',(isNight||forceNight)&&Date.now()>wakeUntil);
+};
+$('binDone').addEventListener('click',()=>{binDone=dayKey(new Date(Date.now()+864e5));try{localStorage.setItem('binDone',binDone)}catch(e){}tick()});
+$('night').addEventListener('click',()=>{forceNight=false;wakeUntil=Date.now()+60000;tick()});
+$('nightBtn').addEventListener('click',()=>{forceNight=true;wakeUntil=0;tick()});
+tick();setInterval(tick,1000);
+
+/* Tiempo: Open-Meteo en vivo; si no hay conexión, datos de ejemplo */
+const icon=c=>{
+  const sun='<circle cx="22" cy="22" r="10" fill="var(--sun)"/>';
+  const cloud='<path d="M18 48h28a10 10 0 0 0 0-20 14 14 0 0 0-27-2 11 11 0 0 0-1 22z" fill="var(--soft)"/>';
+  const drops='<path d="M24 52l-3 7M34 52l-3 7M44 52l-3 7" stroke="var(--rain)" stroke-width="3.5" stroke-linecap="round"/>';
+  let b=c<=1?'<circle cx="32" cy="32" r="13" fill="var(--sun)"/>':c<=3?sun+cloud:c>=51?cloud+drops:cloud;
+  return '<svg viewBox="0 0 64 64" aria-hidden="true">'+b+'</svg>';
+};
+const label=c=>c===0?'Despejado':c<=2?'Parcialmente nublado':c===3?'Nublado':c<=48?'Niebla':c<=57?'Llovizna':c<=67?'Lluvia':c<=77?'Nieve':c<=82?'Chubascos':'Tormenta';
+const sample=()=>{
+  const base=new Date();base.setMinutes(0,0,0);
+  const t=[],p=[],tmp=[],w=[];
+  for(let i=0;i<24;i++){const d=new Date(base.getTime()+i*36e5);t.push(d.toISOString());
+    tmp.push(Math.round(7+3*Math.sin((i-4)/4)));p.push([5,5,10,20,45,70,80,60,30,15,10,5][i%12]);w.push(p[i]>=50?61:3)}
+  return {current:{temperature_2m:8,apparent_temperature:5,weather_code:3,wind_speed_10m:22},hourly:{time:t,temperature_2m:tmp,precipitation_probability:p,weather_code:w},sample:true};
+};
+const renderWx=d=>{
+  const c=d.current;
+  $('wxIcon').innerHTML=icon(c.weather_code);
+  $('temp').textContent=Math.round(c.temperature_2m)+'°';
+  $('cond').textContent=label(c.weather_code)+(d.sample?' (ejemplo)':'');
+  $('feels').textContent='Sensación '+Math.round(c.apparent_temperature)+'° · viento '+Math.round(c.wind_speed_10m)+' km/h';
+  const now=Date.now(),H=d.hourly,idx=H.time.map((s,i)=>i).filter(i=>new Date(H.time[i]).getTime()>=now-36e5).slice(0,12);
+  $('hours').innerHTML=idx.map(i=>{const pr=H.precipitation_probability[i]??0,dt=new Date(H.time[i]);
+    return '<div class="h'+(pr<30?' dry':'')+'"><span class="t">'+esc(Math.round(H.temperature_2m[i]))+'°</span><span class="bar" style="height:'+Math.max(3,pr)+'%"></span><span class="lbl">'+esc(String(hourOf(dt)).padStart(2,'0'))+'h</span></div>'}).join('');
+  const wet=idx.find(i=>(H.precipitation_probability[i]??0)>=50),min=Math.min(...idx.map(i=>H.temperature_2m[i])),tip=$('tip');
+  tip.className='tip';
+  if(wet!==undefined){tip.innerHTML='<b>Lleva paraguas.</b>&nbsp;Lluvia probable hacia las '+esc(String(hourOf(new Date(H.time[wet]))).padStart(2,'0'))+':00 ('+esc(H.precipitation_probability[wet])+'%).'}
+  else if(c.wind_speed_10m>=40){tip.classList.add('hot');tip.innerHTML='<b>Mucho viento.</b>&nbsp;Ojo con la bici y el cochecito.'}
+  else if(min<=4){tip.innerHTML='<b>Abrígate.</b>&nbsp;Bajará hasta '+esc(Math.round(min))+'° en las próximas horas.'}
+  else{tip.classList.add('warm');tip.innerHTML='<b>Sin lluvia a la vista.</b>&nbsp;Buen momento para salir.'}
+};
+/* Avisos de Met Éireann para Dublín (EI07). Solo se muestran si hay aviso activo. */
+const sampleWarn=[{level:'Yellow',type:'Wind',headline:'Aviso amarillo de viento para Dublín',onset:new Date(Date.now()+6*36e5).toISOString(),expiry:new Date(Date.now()+18*36e5).toISOString(),regions:['EI07'],sample:true}];
+const levelEs={Yellow:'amarillo',Orange:'naranja',Red:'rojo'},typeEs={Wind:'viento',Rain:'lluvia','Snow-Ice':'nieve y hielo',Thunderstorm:'tormentas',Fog:'niebla','Low Temperature':'frío','High Temperature':'calor'};
+const renderWarn=list=>{
+  const w=(list||[]).filter(x=>(x.regions||[]).includes('EI07')&&new Date(x.expiry).getTime()>Date.now());
+  if(!w.length)return;
+  const x=w.sort((a,b)=>['Yellow','Orange','Red'].indexOf(b.level)-['Yellow','Orange','Red'].indexOf(a.level))[0],tip=$('tip');
+  const f=d=>new Date(d).toLocaleString('es-ES',{weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Europe/Dublin'});
+  tip.className='tip warn'+(x.level==='Orange'?' orange':x.level==='Red'?' red':'');
+  tip.innerHTML='<div><b>Aviso '+esc(levelEs[x.level]||x.level)+' de '+esc(typeEs[x.type]||x.type)+'</b>'+(x.sample?' (ejemplo)':'')+'<small>Desde '+esc(f(x.onset))+' hasta '+esc(f(x.expiry))+' · Fuente: Met Éireann</small></div>';
+};
+const loadWarn=()=>fetch('https://www.met.ie/Open_Data/json/warning_IRELAND.json').then(r=>r.ok?r.json():Promise.reject()).then(renderWarn).catch(()=>{if(DEMO)renderWarn(sampleWarn)});
+const loadWx=()=>{
+  const u='https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON+'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&timezone=Europe%2FDublin&forecast_days=2';
+  fetch(u).then(r=>r.ok?r.json():Promise.reject()).then(d=>{d.hourly.time=d.hourly.time.map(s=>s+':00');renderWx(d)}).catch(()=>renderWx(sample())).then(loadWarn);
+};
+loadWx();setInterval(loadWx,30*60000);
+
+/* Agenda de ejemplo */
+const today=[['10:30','Sesión de fotos familia','Estudio · llevar flashes'],['17:00','Recoger la compra','Supermercado'],['19:30','Bici en rodillo','45 min']];
+const tomorrow=[['09:00','Revisión del coche','Taller']];
+$('agenda').innerHTML=today.map(e=>'<div class="ev"><time>'+esc(e[0])+'</time><div>'+esc(e[1])+'<small>'+esc(e[2])+'</small></div></div>').join('')+
+  tomorrow.map(e=>'<div class="ev tom"><time>'+esc(e[0])+'</time><div>Mañana: '+esc(e[1])+'<small>'+esc(e[2])+'</small></div></div>').join('');
+
+/* Temporizador */
+let left=0,end=0,run=false,iv=null,ac=null;
+const show=()=>{const s=Math.max(0,Math.round(left/1000));$('tDisp').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const beep=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.3);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.3)})}catch(e){}};
+const setState=()=>{const t=$('timer');t.classList.toggle('run',run);$('tGo').textContent=run?'Pausar':'Empezar';$('tState').textContent=run?'En marcha':left>0?'Listo para empezar':'Toca para sumar minutos'};
+const loop=()=>{left=end-Date.now();if(left<=0){left=0;run=false;clearInterval(iv);$('timer').classList.add('done');$('tState').textContent='¡Tiempo!';beep();setTimeout(beep,1500)}show();if(run)setState()};
+document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{$('timer').classList.remove('done');left+=b.dataset.add*60000;if(run)end+=b.dataset.add*60000;show();setState()}));
+$('tGo').addEventListener('click',()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+  $('timer').classList.remove('done');
+  if(run){run=false;clearInterval(iv);left=end-Date.now()}else if(left>0){run=true;end=Date.now()+left;iv=setInterval(loop,250)}
+  show();setState()});
+$('tReset').addEventListener('click',()=>{run=false;clearInterval(iv);left=0;$('timer').classList.remove('done');show();setState()});
+show();
+/* Música (prototipo): en la tablet se conectará a Spotify */
+const tracks=[['Para cocinar','Lista familiar · tema 1 de ejemplo',212],['Para cocinar','Lista familiar · tema 2 de ejemplo',185],['Para cocinar','Lista familiar · tema 3 de ejemplo',240]];
+let ti=0,pos=0,playing=false,vol=60,mIv=null,di=0;
+const devs=['Echo (Alexa)','Tablet de la cocina','Móvil'];
+const PLAY='<path d="M7 4v16l13-8z"/>',PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+const mShow=()=>{const t=tracks[ti];$('mTrk').textContent=t[0];$('mArt').textContent=t[1]+' · vol. '+vol+'%';$('mProg').style.width=(pos/t[2]*100)+'%';$('mIco').innerHTML=playing?PAUSE:PLAY;$('mPlay').setAttribute('aria-label',playing?'Pausar':'Reproducir');$('music').classList.toggle('playing',playing);$('mDev').textContent='Sonando en: '+devs[di]+' · cambiar'};
+$('mDev').addEventListener('click',()=>{di=(di+1)%devs.length;mShow()});
+const skip=d=>{ti=(ti+d+tracks.length)%tracks.length;pos=0;mShow()};
+$('mPlay').addEventListener('click',()=>{playing=!playing;clearInterval(mIv);if(playing)mIv=setInterval(()=>{pos++;if(pos>=tracks[ti][2])skip(1);mShow()},1000);mShow()});
+$('mPrev').addEventListener('click',()=>skip(-1));
+$('mNext').addEventListener('click',()=>skip(1));
+$('vUp').addEventListener('click',()=>{vol=Math.min(100,vol+10);mShow()});
+$('vDn').addEventListener('click',()=>{vol=Math.max(0,vol-10);mShow()});
+mShow();
+}
+</script>
+</body>
+</html>

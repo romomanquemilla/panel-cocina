@@ -48,6 +48,7 @@ h2 span{font:400 13px Inter,sans-serif;color:var(--soft)}
 .ev:first-of-type{border-top:0}
 .ev time{font:600 17px Sora,sans-serif;white-space:nowrap}
 .ev.tom time{color:var(--soft)}
+.ev.all time{font-size:14px;color:var(--hot)}
 .ev small{display:block;color:var(--soft);font-size:13px}
 .timer{display:grid;grid-template-rows:auto auto auto;gap:10px;align-content:center}
 .tdisp{font:300 clamp(48px,7vw,76px)/1 Sora,sans-serif;letter-spacing:-.03em;text-align:center;white-space:nowrap}
@@ -142,7 +143,7 @@ h2 span{font:400 13px Inter,sans-serif;color:var(--soft)}
     <div class="card">
       <h2>Hoy y mañana <span>Calendario familiar</span></h2>
       <div id="agenda"></div>
-      <p class="note">Eventos de ejemplo: aquí irá tu Google Calendar.</p>
+      <p class="note" id="agNote">Eventos de ejemplo: aquí irá tu Google Calendar.</p>
     </div>
     <div class="card timer" id="timer">
       <h2>Temporizador <span id="tState">Toca para sumar minutos</span></h2>
@@ -240,25 +241,51 @@ const renderWx=d=>{
 const sampleWarn=[{level:'Yellow',type:'Wind',headline:'Aviso amarillo de viento para Dublín',onset:new Date(Date.now()+6*36e5).toISOString(),expiry:new Date(Date.now()+18*36e5).toISOString(),regions:['EI07'],sample:true}];
 const levelEs={Yellow:'amarillo',Orange:'naranja',Red:'rojo'},typeEs={Wind:'viento',Rain:'lluvia','Snow-Ice':'nieve y hielo',Thunderstorm:'tormentas',Fog:'niebla','Low Temperature':'frío','High Temperature':'calor'};
 const renderWarn=list=>{
-  const w=(list||[]).filter(x=>(x.regions||[]).includes('EI07')&&new Date(x.expiry).getTime()>Date.now());
+  const w=(list||[]).filter(x=>(!x.regions||x.regions.includes('EI07'))&&(!x.expiry||new Date(x.expiry).getTime()>Date.now()));
   if(!w.length)return;
   const x=w.sort((a,b)=>['Yellow','Orange','Red'].indexOf(b.level)-['Yellow','Orange','Red'].indexOf(a.level))[0],tip=$('tip');
   const f=d=>new Date(d).toLocaleString('es-ES',{weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Europe/Dublin'});
   tip.className='tip warn'+(x.level==='Orange'?' orange':x.level==='Red'?' red':'');
   tip.innerHTML='<div><b>Aviso '+esc(levelEs[x.level]||x.level)+' de '+esc(typeEs[x.type]||x.type)+'</b>'+(x.sample?' (ejemplo)':'')+'<small>Desde '+esc(f(x.onset))+' hasta '+esc(f(x.expiry))+' · Fuente: Met Éireann</small></div>';
 };
-const loadWarn=()=>fetch('https://www.met.ie/Open_Data/json/warning_IRELAND.json').then(r=>r.ok?r.json():Promise.reject()).then(renderWarn).catch(()=>{if(DEMO)renderWarn(sampleWarn)});
+const loadWarn=()=>API?(apiWarn?renderWarn(apiWarn):null):fetch('https://www.met.ie/Open_Data/json/warning_IRELAND.json').then(r=>r.ok?r.json():Promise.reject()).then(renderWarn).catch(()=>{if(DEMO)renderWarn(sampleWarn)});
 const loadWx=()=>{
   const u='https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON+'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code&timezone=Europe%2FDublin&forecast_days=2';
   fetch(u).then(r=>r.ok?r.json():Promise.reject()).then(d=>{d.hourly.time=d.hourly.time.map(s=>s+':00');renderWx(d)}).catch(()=>renderWx(sample())).then(loadWarn);
 };
 loadWx();setInterval(loadWx,30*60000);
 
-/* Agenda de ejemplo */
-const today=[['10:30','Sesión de fotos familia','Estudio · llevar flashes'],['17:00','Recoger la compra','Supermercado'],['19:30','Bici en rodillo','45 min']];
-const tomorrow=[['09:00','Revisión del coche','Taller']];
-$('agenda').innerHTML=today.map(e=>'<div class="ev"><time>'+esc(e[0])+'</time><div>'+esc(e[1])+'<small>'+esc(e[2])+'</small></div></div>').join('')+
-  tomorrow.map(e=>'<div class="ev tom"><time>'+esc(e[0])+'</time><div>Mañana: '+esc(e[1])+'<small>'+esc(e[2])+'</small></div></div>').join('');
+/* Agenda: Google Calendar vía tu servicio privado de Apps Script.
+   La tablet guarda el servicio y la clave desde su enlace de inicio (?api=...&k=...), fuera del código público. */
+const qs=new URLSearchParams(location.search);
+const store=(k,v)=>{try{if(v)localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return v||null}};
+const API_ID=store('panelApi',qs.get('api')),API_K=store('panelKey',qs.get('k'));
+const API=API_ID&&API_K?'https://script.google.com/macros/s/'+encodeURIComponent(API_ID)+'/exec?k='+encodeURIComponent(API_K):null;
+let apiWarn=null;
+const sampleAg=[['10:30','Sesión de fotos familia','Estudio · llevar flashes',0],['17:00','Recoger la compra','Supermercado',0],['19:30','Bici en rodillo','45 min',0],['09:00','Revisión del coche','Taller',1]];
+const row=(t,title,sub,tom,cls)=>'<div class="ev'+(tom?' tom':'')+(cls?' '+cls:'')+'"><time>'+esc(t)+'</time><div>'+(tom?'Mañana: ':'')+esc(title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</div></div>';
+const renderAg=evs=>{
+  const now=Date.now(),today=dayKey(new Date()),tmr=dayKey(new Date(now+864e5));
+  const keyOf=e=>e.allDay?e.start.slice(0,10):dayKey(new Date(e.start));
+  const tEv=evs.filter(e=>keyOf(e)===today&&(e.allDay||new Date(e.end).getTime()>now));
+  const mEv=evs.filter(e=>keyOf(e)===tmr);
+  const show=tEv.slice(0,3),rest=tEv.length-show.length,room=Math.max(1,4-show.length);
+  let h=show.map(e=>row(e.allDay?'Hoy':fmtT(new Date(e.start)),e.title,e.location||(e.allDay?'Todo el día':''),0,e.allDay?'all':'')).join('');
+  if(!show.length)h+='<div class="ev"><time>·</time><div>Nada más por hoy</div></div>';
+  if(rest>0)h+='<p class="note">+'+rest+' más hoy</p>';
+  h+=mEv.slice(0,room).map(e=>row(e.allDay?'Todo':fmtT(new Date(e.start)),e.title,e.location||'',1)).join('');
+  $('agenda').innerHTML=h;
+};
+const loadAg=()=>{
+  if(!API){$('agenda').innerHTML=sampleAg.map(e=>row(e[0],e[1],e[2],e[3])).join('');return}
+  fetch(API).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+    if(d.error)throw new Error(d.error);
+    renderAg(d.events||[]);apiWarn=d.warnings||[];renderWarn(apiWarn);
+    $('agNote').textContent='Actualizado '+fmtT(new Date());
+  }).catch(()=>{$('agNote').textContent='Sin conexión con el calendario · reintentando'});
+};
+if(API)$('agNote').textContent='Cargando calendario…';
+loadAg();setInterval(loadAg,5*60000);
 
 /* Temporizador */
 let left=0,end=0,run=false,iv=null,ac=null;

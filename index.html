@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .right{grid-template-rows:auto minmax(0,1fr) auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px}
 .clock{font:300 clamp(64px,11vw,132px)/1 Sora,sans-serif;letter-spacing:-.04em;white-space:nowrap}
-.date{font:600 20px/1.2 Sora,sans-serif;margin-top:6px;text-transform:capitalize}
+.date{font:600 20px/1.2 Sora,sans-serif;margin-top:6px}
 .wx{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:14px}
 .now{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .now svg{width:64px;height:64px;flex:none}
@@ -72,7 +72,7 @@ h2 span{font:400 13px Inter,sans-serif;color:var(--soft)}
 .art{font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prog{height:5px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:#1ed760}
-.dev{font-size:13px;color:var(--soft);margin-top:6px;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;border-radius:999px;min-height:32px;padding:0 12px 0 10px}
+.dev{font-size:13px;color:var(--soft);margin-top:6px;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;border-radius:999px;min-height:32px;padding:0 12px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .dev::before{content:"";width:8px;height:8px;border-radius:50%;background:#1ed760}
 .ctl{display:flex;gap:6px;align-items:center}
 .ib{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;padding:0}
@@ -99,6 +99,8 @@ h2 span{font:400 13px Inter,sans-serif;color:var(--soft)}
 .night .clock{color:#8a8379;font-size:clamp(80px,16vw,200px)}
 .night p{margin:8px 0 0;font-size:16px;color:#5d5850}
 @media(max-width:760px){.music{grid-template-columns:56px minmax(0,1fr)}.cover{width:56px;height:56px}.ctl{grid-column:1/-1;justify-content:center}.shorts{grid-template-columns:minmax(0,1fr)}.app{grid-template-columns:minmax(0,1fr);height:auto}html,body{height:auto}.hours{grid-template-columns:repeat(6,minmax(0,1fr))}.h:nth-child(n+7){display:none}}
+@media(min-width:761px) and (max-height:720px){.app{gap:12px;padding:12px 14px}.col{gap:12px}.card{padding:12px 16px;border-radius:18px}.clock{font-size:clamp(56px,9vw,96px)}.date{font-size:17px}.temp{font-size:42px}.now svg{width:50px;height:50px}.tip{padding:9px 12px}.hours{min-height:64px}.tdisp{font-size:clamp(40px,6vw,60px)}.pill{min-height:44px}.ev{padding:5px 0}.music{padding:10px 14px}.short{min-height:60px}}
+@media(min-width:761px){body.fit{overflow:hidden}}
 @media(prefers-reduced-motion:reduce){.music.playing .cover svg{animation:none}.timer.done{animation:none;outline:4px solid var(--hot)}}
 </style>
 </head>
@@ -168,7 +170,6 @@ h2 span{font:400 13px Inter,sans-serif;color:var(--soft)}
     </div>
   </section>
 </main>
-<button class="nightbtn" id="nightBtn">Ver modo noche</button>
 <div class="night" id="night"><div><div class="clock" id="nClock">--:--</div><p class="nbin" id="nBin">Falta sacar la basura</p><p>Modo noche · toca para despertar</p></div></div>
 
 <script>
@@ -190,7 +191,7 @@ let binDone='';try{binDone=localStorage.getItem('binDone')||''}catch(e){}
 const tick=()=>{
   const n=new Date();
   $('clock').textContent=fmtT(n);$('nClock').textContent=fmtT(n);
-  $('date').textContent=n.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Dublin'});
+  {const t=n.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Dublin'});$('date').textContent=t.charAt(0).toUpperCase()+t.slice(1)}
   const h=hourOf(n),isNight=h>=NIGHT_FROM||h<NIGHT_TO;
   const tmr=dayKey(new Date(n.getTime()+864e5)),kind=BINS[tmr],binOn=!!kind&&h>=BIN_FROM&&binDone!==tmr;
   $('bin').classList.toggle('on',binOn);
@@ -200,7 +201,7 @@ const tick=()=>{
 };
 $('binDone').addEventListener('click',()=>{binDone=dayKey(new Date(Date.now()+864e5));try{localStorage.setItem('binDone',binDone)}catch(e){}tick()});
 $('night').addEventListener('click',()=>{forceNight=false;wakeUntil=Date.now()+60000;tick()});
-$('nightBtn').addEventListener('click',()=>{forceNight=true;wakeUntil=0;tick()});
+
 tick();setInterval(tick,1000);
 
 /* Tiempo: Open-Meteo en vivo; si no hay conexión, datos de ejemplo */
@@ -286,6 +287,18 @@ $('mNext').addEventListener('click',()=>skip(1));
 $('vUp').addEventListener('click',()=>{vol=Math.min(100,vol+10);mShow()});
 $('vDn').addEventListener('click',()=>{vol=Math.max(0,vol-10);mShow()});
 mShow();
+/* Ajustar a una sola pantalla en la tablet: si no cabe, escala todo */
+const app=document.querySelector('.app');
+const fit=()=>{
+  app.style.transform='';app.style.width='';app.style.height='auto';
+  const H=window.innerHeight,h=app.scrollHeight;
+  if(window.innerWidth>760&&h>H){const k=H/h;document.body.classList.add('fit');app.style.transformOrigin='0 0';app.style.transform='scale('+k+')';app.style.width=(100/k)+'%';app.style.height=(H/k)+'px'}
+  else{document.body.classList.remove('fit');app.style.height=window.innerWidth>760?'':'auto'}
+};
+let fitT;const onR=()=>{clearTimeout(fitT);fitT=setTimeout(fit,150)};
+window.addEventListener('resize',onR);
+setTimeout(fit,300);setTimeout(fit,2500);
+if(document.fonts)document.fonts.ready.then(fit);
 }
 </script>
 </body>

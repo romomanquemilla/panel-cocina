@@ -67,6 +67,8 @@ h2 span{font:400 13px Inter,sans-serif;color:var(--soft)}
 .music{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px}
 .cover{width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,var(--hot),#7a2bd6);display:grid;place-items:center}
 .cover svg{width:44px;height:44px}
+.cover{overflow:hidden;position:relative}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cover img:not([hidden])+svg{display:none}
+.music{position:relative}.devs{position:absolute;left:12px;right:12px;bottom:calc(100% + 8px);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;display:grid;gap:6px;box-shadow:0 8px 24px rgb(0 0 0/.35);z-index:5}.devs[hidden]{display:none}.devs button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:transparent;text-align:left;padding:0 14px;font-weight:600}.devs button.on{border-color:#1ed760}.devs p{margin:6px;font-size:14px;color:var(--soft)}
 .music.playing .cover svg{animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 .trk{font:600 17px/1.25 Sora,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -122,8 +124,8 @@ h2 span{font:400 13px Inter,sans-serif;color:var(--soft)}
       <div class="tip" id="tip">Revisando las próximas horas…</div>
       <div class="hours" id="hours"></div>
     </div>
-    <div class="card music" id="music">
-      <div class="cover"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#111"/><circle cx="22" cy="22" r="14" fill="none" stroke="#333" stroke-width="1"/><circle cx="22" cy="22" r="9" fill="none" stroke="#333" stroke-width="1"/><circle cx="22" cy="22" r="5" fill="#fff"/><circle cx="22" cy="22" r="1.5" fill="#111"/></svg></div>
+    <div class="card music" id="music"><div class="devs" id="devs" hidden></div>
+      <div class="cover"><img id="mImg" alt="" hidden><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#111"/><circle cx="22" cy="22" r="14" fill="none" stroke="#333" stroke-width="1"/><circle cx="22" cy="22" r="9" fill="none" stroke="#333" stroke-width="1"/><circle cx="22" cy="22" r="5" fill="#fff"/><circle cx="22" cy="22" r="1.5" fill="#111"/></svg></div>
       <div>
         <div class="trk" id="mTrk"></div>
         <div class="art" id="mArt"></div>
@@ -300,6 +302,9 @@ $('tGo').addEventListener('click',()=>{try{ac=ac||new (window.AudioContext||wind
   show();setState()});
 $('tReset').addEventListener('click',()=>{run=false;clearInterval(iv);left=0;$('timer').classList.remove('done');show();setState()});
 show();
+/* Música: Spotify real si la tablet tiene el Client ID (?sp=...); si no, prototipo */
+const SP_ID=store('spId',qs.get('sp'));
+if(!SP_ID){
 /* Música (prototipo): en la tablet se conectará a Spotify */
 const tracks=[['Para cocinar','Lista familiar · tema 1 de ejemplo',212],['Para cocinar','Lista familiar · tema 2 de ejemplo',185],['Para cocinar','Lista familiar · tema 3 de ejemplo',240]];
 let ti=0,pos=0,playing=false,vol=60,mIv=null,di=0;
@@ -314,6 +319,92 @@ $('mNext').addEventListener('click',()=>skip(1));
 $('vUp').addEventListener('click',()=>{vol=Math.min(100,vol+10);mShow()});
 $('vDn').addEventListener('click',()=>{vol=Math.max(0,vol-10);mShow()});
 mShow();
+
+}else{
+const REDIR=location.origin+location.pathname;
+const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const st=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const PLAY='<path d="M7 4v16l13-8z"/>',PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+let last=null,base=0,baseAt=0,needLogin=false;
+const login=async()=>{
+  const v=b64u(crypto.getRandomValues(new Uint8Array(48)));st('spVer',v);
+  const ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+  location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:SP_ID,response_type:'code',redirect_uri:REDIR,code_challenge_method:'S256',code_challenge:ch,scope:'user-read-playback-state user-modify-playback-state user-read-currently-playing'});
+};
+const token=async body=>{
+  const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(body)});
+  if(!r.ok){if(body.grant_type==='refresh_token')st('spRT',null);throw new Error('token')}
+  const d=await r.json();st('spAT',d.access_token);st('spExp',String(Date.now()+(d.expires_in-60)*1000));if(d.refresh_token)st('spRT',d.refresh_token);
+};
+const auth=async()=>{
+  if(g('spAT')&&+g('spExp')>Date.now())return g('spAT');
+  if(!g('spRT'))return null;
+  try{await token({grant_type:'refresh_token',refresh_token:g('spRT'),client_id:SP_ID});return g('spAT')}catch(e){return null}
+};
+const api=async(method,path,body)=>{
+  const t=await auth();if(!t){needLogin=true;show();return null}
+  needLogin=false;
+  const r=await fetch('https://api.spotify.com/v1'+path,{method,headers:Object.assign({Authorization:'Bearer '+t},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined});
+  if(r.status===401){st('spAT',null);return null}
+  if(r.status===204)return {};
+  let d={};try{d=await r.json()}catch(e){}
+  if(!r.ok)d.__err=r.status;
+  return d;
+};
+const show=()=>{
+  const img=$('mImg'),it=last&&last.item;
+  if(needLogin){$('mTrk').textContent='Spotify sin conectar';$('mArt').textContent='Toca el botón de abajo para conectar';$('mDev').textContent='Conectar Spotify';img.hidden=true;$('mIco').innerHTML=PLAY;$('music').classList.remove('playing');$('mProg').style.width='0';return}
+  if(!it){$('mTrk').textContent='Nada sonando';$('mArt').textContent='Toca ▶ para poner música';$('mDev').textContent='Elegir altavoz';img.hidden=true;$('mIco').innerHTML=PLAY;$('music').classList.remove('playing');$('mProg').style.width='0';return}
+  $('mTrk').textContent=it.name||'';
+  $('mArt').textContent=it.artists?it.artists.map(a=>a.name).join(', '):(it.show?it.show.name:'');
+  const im=(it.album&&it.album.images)||(it.images)||[],u=(im[1]||im[0]||{}).url;
+  if(u&&img.src!==u)img.src=u;img.hidden=!u;
+  const dv=last.device||{};$('mDev').textContent='Sonando en: '+(dv.name||'—')+(dv.volume_percent!=null?' · '+dv.volume_percent+'%':'');
+  $('mIco').innerHTML=last.is_playing?PAUSE:PLAY;$('mPlay').setAttribute('aria-label',last.is_playing?'Pausar':'Reproducir');
+  $('music').classList.toggle('playing',!!last.is_playing);
+  prog();
+};
+const prog=()=>{const it=last&&last.item;if(!it||!it.duration_ms)return;const p=base+(last.is_playing?Date.now()-baseAt:0);$('mProg').style.width=Math.min(100,p/it.duration_ms*100)+'%'};
+const poll=async()=>{
+  if(document.hidden||$('night').classList.contains('on'))return;
+  const d=await api('GET','/me/player?additional_types=episode');
+  if(d===null)return;
+  last=d.item?d:null;if(last){base=d.progress_ms||0;baseAt=Date.now()}show();
+};
+const later=()=>setTimeout(poll,700);
+const devices=async()=>{const d=await api('GET','/me/player/devices');return (d&&d.devices)||[]};
+const pickDev=list=>list.find(x=>x.id===g('spDev'))||list.find(x=>/echo|alexa/i.test(x.name))||list.find(x=>x.type==='Speaker')||list[0];
+const transfer=async(id,play)=>{st('spDev',id);await api('PUT','/me/player',{device_ids:[id],play:play});later()};
+$('mPlay').addEventListener('click',async()=>{
+  if(needLogin)return login();
+  if(last&&last.is_playing){await api('PUT','/me/player/pause');return later()}
+  const r=await api('PUT','/me/player/play');
+  if(r&&r.__err===404){const d=pickDev(await devices());if(d)await transfer(d.id,true);else{$('mArt').textContent='No hay altavoces: di "Alexa, abre Spotify"'}}
+  later();
+});
+$('mNext').addEventListener('click',async()=>{await api('POST','/me/player/next');later()});
+$('mPrev').addEventListener('click',async()=>{await api('POST','/me/player/previous');later()});
+const vol=async dlt=>{const v=last&&last.device&&last.device.volume_percent;if(v==null)return;await api('PUT','/me/player/volume?volume_percent='+Math.max(0,Math.min(100,v+dlt)));later()};
+$('vUp').addEventListener('click',()=>vol(10));
+$('vDn').addEventListener('click',()=>vol(-10));
+$('mDev').addEventListener('click',async()=>{
+  if(needLogin)return login();
+  const box=$('devs');if(!box.hidden){box.hidden=true;return}
+  const list=await devices();
+  box.innerHTML=list.length?list.map(x=>'<button data-id="'+esc(x.id)+'"'+(x.is_active?' class="on"':'')+'>'+esc(x.name)+'</button>').join(''):'<p>No aparece ningún altavoz. Di "Alexa, abre Spotify" y vuelve a tocar.</p>';
+  box.hidden=false;
+});
+$('devs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('devs').hidden=true;transfer(b.dataset.id,!!(last&&last.is_playing))});
+const code=qs.get('code');
+if(code){token({grant_type:'authorization_code',code:code,redirect_uri:REDIR,client_id:SP_ID,code_verifier:g('spVer')||''}).catch(()=>{}).finally(()=>{history.replaceState(null,'',REDIR);poll()})}
+else poll();
+setInterval(poll,5000);setInterval(prog,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+$('night').addEventListener('click',()=>setTimeout(poll,100));
+needLogin=!g('spRT')&&!code;show();
+}
+
 /* Ajustar a una sola pantalla en la tablet: si no cabe, escala todo */
 const app=document.querySelector('.app');
 const fit=()=>{

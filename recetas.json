@@ -1,0 +1,71 @@
+{
+  "semana": "Recetas de ejemplo",
+  "recetas": [
+    {
+      "id": "budin-zapallo",
+      "nombre": "Budín de zapallo italiano",
+      "porciones": 6,
+      "tiempo": "1 h",
+      "ingredientes": [
+        "4 zapallos italianos (unos 800 g), rallados",
+        "1 cebolla picada fina",
+        "2 dientes de ajo",
+        "4 huevos",
+        "1 taza de leche",
+        "1/2 taza de pan rallado",
+        "100 g de queso rallado",
+        "Sal, pimienta y nuez moscada",
+        "1 cda de aceite"
+      ],
+      "pasos": [
+        { "titulo": "Escurrir el zapallo", "texto": "Ralla el zapallo, sálalo y déjalo en un colador. Luego apriétalo bien para sacar el agua.", "min": 10 },
+        { "titulo": "Sofrito", "texto": "Sofríe la cebolla y el ajo en el aceite hasta que estén transparentes. Agrega el zapallo y cocina 5 minutos más.", "min": 8 },
+        { "titulo": "Mezcla", "texto": "Bate los huevos con la leche, el pan rallado y la mitad del queso. Sazona con sal, pimienta y nuez moscada, y junta todo con el zapallo." },
+        { "titulo": "Hornear", "texto": "Vierte en una fuente aceitada, cubre con el resto del queso y hornea a 180 °C hasta que esté firme y dorado.", "min": 35 },
+        { "titulo": "Reposar", "texto": "Deja reposar antes de cortar para que no se desarme.", "min": 10 }
+      ]
+    },
+    {
+      "id": "lentejas",
+      "nombre": "Lentejas guisadas (batch)",
+      "porciones": 8,
+      "tiempo": "55 min",
+      "ingredientes": [
+        "400 g de lentejas",
+        "1 cebolla",
+        "1 zanahoria",
+        "1 pimiento rojo",
+        "2 dientes de ajo",
+        "150 g de chorizo en rodajas",
+        "1 cdta de pimentón y 1 de comino",
+        "1 L de caldo",
+        "Sal y aceite"
+      ],
+      "pasos": [
+        { "titulo": "Sofrito", "texto": "Pica la cebolla, la zanahoria, el pimiento y el ajo. Sofríe en aceite a fuego medio.", "min": 8 },
+        { "titulo": "Chorizo y especias", "texto": "Agrega el chorizo, el pimentón y el comino. Revuelve sin que se queme el pimentón.", "min": 2 },
+        { "titulo": "Cocción", "texto": "Suma las lentejas lavadas y el caldo. Cuando hierva, baja el fuego y cocina tapado.", "min": 35 },
+        { "titulo": "Porcionar", "texto": "Prueba de sal. Deja enfriar y reparte en táperes: aguantan 4 días en la nevera o 3 meses congeladas." }
+      ]
+    },
+    {
+      "id": "arroz",
+      "nombre": "Arroz graneado",
+      "porciones": 4,
+      "tiempo": "30 min",
+      "ingredientes": [
+        "2 tazas de arroz",
+        "3 tazas de agua caliente",
+        "1 diente de ajo",
+        "1 cda de aceite",
+        "Sal"
+      ],
+      "pasos": [
+        { "titulo": "Nacarar", "texto": "Sofríe el arroz con el aceite y el ajo, revolviendo, hasta que se vea blanco opaco.", "min": 3 },
+        { "titulo": "Agua", "texto": "Agrega el agua caliente y la sal. Cuando hierva, baja al mínimo y tapa." },
+        { "titulo": "Cocción", "texto": "Cocina tapado sin destapar ni revolver.", "min": 18 },
+        { "titulo": "Reposo", "texto": "Apaga el fuego y deja reposar tapado. Suelta con un tenedor.", "min": 5 }
+      ]
+    }
+  ]
+}

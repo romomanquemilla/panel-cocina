@@ -72,6 +72,7 @@ h2 span{font:400 13px Inter,sans-serif;color:#a59d92;margin-left:8px}
 .row{display:flex;flex-wrap:wrap;justify-content:center}
 .row>*{margin:3px}
 .pill{min-height:46px;min-width:60px;padding:0 14px;border-radius:999px;border:1px solid #3a3631;background:transparent;font-weight:600}
+@keyframes spin{to{transform:rotate(1turn)}}
 .pill:active,.ib:active,.chip:active{transform:scale(.96)}
 .pill.go{background:#e8492f;border-color:#e8492f;color:#fff}
 .shorts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:14px}
@@ -106,7 +107,7 @@ h2 span{font:400 13px Inter,sans-serif;color:#a59d92;margin-left:8px}
 .devs button.on{border-color:#1ed760}.devs p{margin:6px;font-size:14px;color:#a59d92}
 
 /* Cocina */
-.cook{grid-template-columns:minmax(0,40fr) minmax(0,60fr);grid-template-rows:auto minmax(0,1fr)}
+.cook{grid-template-columns:minmax(0,45fr) minmax(0,55fr);grid-template-rows:auto minmax(0,1fr)}
 .top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
 .top h1{font:600 26px/1 Sora,sans-serif;margin:0}
 .top .mini{font:300 30px/1 Sora,sans-serif;color:#a59d92;margin-left:auto;margin-right:12px}
@@ -115,11 +116,12 @@ h2 span{font:400 13px Inter,sans-serif;color:#a59d92;margin-left:8px}
 .tlist{overflow-y:auto;margin:0 -6px;padding:0 6px}
 .trow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:8px 10px;margin-bottom:8px;border-radius:14px;background:#2c2a26}
 .trow .lab{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.trow .tt{font:300 34px/1.05 Sora,sans-serif;white-space:nowrap}
+.trow .tt{font:300 30px/1.05 Sora,sans-serif;white-space:nowrap}
 .trow.run .tt{color:#e8492f}
 .trow .acts{display:flex}
 .trow .acts>*{margin-left:6px}
-.trow .ib{width:44px;height:44px}
+.trow .ib{width:40px;height:40px}
+.trow .acts>*{margin-left:4px}
 .trow .ib.txt{font-weight:600;font-size:14px}
 .chips{display:flex;overflow-x:auto;padding-bottom:4px;margin-bottom:6px}
 .chip{flex:none;min-height:42px;padding:0 14px;margin-right:8px;border-radius:999px;border:1px solid #3a3631;background:transparent;font-weight:600;white-space:nowrap}
@@ -140,6 +142,40 @@ h2 span{font:400 13px Inter,sans-serif;color:#a59d92;margin-left:8px}
 .mbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:10px 14px}
 .mbar .ctl>*{margin-left:6px}
 
+/* Animaciones: solo transform/opacity, en pausa de noche o con la pantalla oculta */
+.card{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.085)}
+.trow{background:rgba(255,255,255,.07)}
+.clockcard{position:relative;overflow:hidden}
+.clockcard.xmas{padding-top:22px}
+.lights{position:absolute;left:8px;right:8px;top:0;height:18px;display:none;pointer-events:none}
+.xmas .lights{display:block}
+.bulb{position:absolute;top:7px;width:7px;height:10px;border-radius:50% 50% 45% 45%;animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.3}50%{opacity:1}}
+.xline{font-size:14px;color:#e9b44c;margin-top:2px;display:none}.xmas .xline{display:block}
+.wx{position:relative;overflow:hidden}
+.wx>*:not(.fx){position:relative;z-index:1}
+.fx{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0}
+.drop{position:absolute;top:-14px;width:2px;height:12px;background:#5aa7f0;opacity:.45;border-radius:1px;animation:rain linear infinite}
+@keyframes rain{to{transform:translateY(360px)}}
+.cloudfx{position:absolute;width:90px;height:28px;border-radius:16px;background:rgba(165,157,146,.16);animation:drift linear infinite}
+.cloudfx.wind{transform:skewX(-12deg)}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(640px)}}
+.rays{transform-box:fill-box;transform-origin:center;animation:spin 30s linear infinite}
+.snowfx{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:4;overflow:hidden}
+.flake{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh)}}
+.potwrap{position:relative;flex:none;margin-right:10px;width:28px;height:28px}
+.potwrap svg{position:absolute;left:0;bottom:0;width:28px;height:28px}
+.steam{position:absolute;top:-4px;width:3px;height:12px;border-radius:2px;background:rgba(255,255,255,.75);opacity:0;animation:rise 2.4s ease-out infinite;display:none}
+.cooking .steam{display:block}
+@keyframes rise{0%{transform:translateY(0);opacity:0}30%{opacity:.85}100%{transform:translateY(-14px);opacity:0}}
+.ringw{position:relative;width:40px;height:40px;flex:none;margin-right:10px}
+.ringw svg{width:40px;height:40px;transform:rotate(-90deg)}
+.trow{grid-template-columns:auto minmax(0,1fr) auto}
+.nlights{display:none;justify-content:center;margin-bottom:12px}.nlights.on{display:flex}
+.nlights i{display:block;width:7px;height:10px;margin:0 9px;border-radius:50% 50% 45% 45%;opacity:.35}
+.paused *,.paused *:before,.paused *:after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.bulb,.drop,.cloudfx,.rays,.flake,.steam{animation:none}}
 .alarm{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:none;align-items:center;padding:10px 10px 10px 20px;border-radius:999px;background:#e8492f;color:#fff;font:600 20px Sora,sans-serif;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .alarm.on{display:flex}
 .alarm button{margin-left:16px;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:#fff;color:#e8492f;font-weight:700}
@@ -161,12 +197,13 @@ h2 span{font:400 13px Inter,sans-serif;color:#a59d92;margin-left:8px}
 <main class="page" id="pHome">
 <div class="app" id="appHome">
   <section class="col left">
-    <div class="card">
+    <div class="card clockcard" id="clockCard"><div class="lights" id="lights"></div>
       <div class="clock" id="clock">--:--</div>
       <div class="drow"><div class="date" id="date"></div>
         <div class="bin" id="bin"><span class="dots" id="binDots"></span><span id="binTxt"></span><button id="binDone">Hecho</button></div></div>
+      <div class="xline" id="xline"></div>
     </div>
-    <div class="card wx">
+    <div class="card wx"><div class="fx" id="fx"></div>
       <div class="now"><span id="wxIcon"></span><div class="temp" id="temp">--°</div>
         <div class="cond"><span id="cond">Cargando el tiempo…</span><small id="feels"></small></div></div>
       <div class="tip" id="tip">Revisando las próximas horas…</div>
@@ -193,7 +230,7 @@ h2 span{font:400 13px Inter,sans-serif;color:#a59d92;margin-left:8px}
     </div>
     <div class="shorts">
       <a class="short" href="https://keep.google.com/u/0/#LIST/1NtpsrZZk4HUKzq6rxKy7owW3wEr2EeTfXPcEoS_Jft1iU_8B4nANFfaFMKV3SDfvohYr" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h13l6 6v20H7z" fill="#f5b400"/><path d="M20 3v6h6z" fill="#c98f00"/><circle cx="16" cy="16" r="4.5" fill="#fff"/><rect x="14" y="20.5" width="4" height="3" rx="1" fill="#fff"/></svg><span>Compras<small>Lista en Keep</small></span></a>
-      <button class="short cookbtn" id="goCook"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17h22a11 9 0 0 1-22 0z" fill="#fff"/><rect x="3" y="15" width="26" height="3" rx="1.5" fill="#fff"/><path d="M12 11c0-2 2-2 2-4M17 11c0-2 2-2 2-4" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Cocinar<small>Recetas y tiempos</small></span></button>
+      <button class="short cookbtn" id="goCook"><span class="potwrap"><span class="steam" style="left:7px"></span><span class="steam" style="left:13px;animation-delay:-.8s"></span><span class="steam" style="left:19px;animation-delay:-1.6s"></span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17h22a11 9 0 0 1-22 0z" fill="#fff"/><rect x="3" y="15" width="26" height="3" rx="1.5" fill="#fff"/></svg></span><span>Cocinar<small>Recetas y tiempos</small></span></button>
     </div>
   </section>
 </div>
@@ -206,7 +243,7 @@ h2 span{font:400 13px Inter,sans-serif;color:#a59d92;margin-left:8px}
     <div class="card" style="display:flex;flex-direction:column;min-height:0">
       <h2>Temporizadores <span id="cState"></span></h2>
       <div class="chips" id="presets"></div>
-      <div class="tlist" id="tlist" style="flex:1;min-height:0"></div>
+      <div class="tlist" id="tlist"></div>
     </div>
     <div class="card mbar">
       <div><div class="trk" id="cTrk"></div><div class="art" id="cArt"></div></div>
@@ -231,7 +268,8 @@ h2 span{font:400 13px Inter,sans-serif;color:#a59d92;margin-left:8px}
 </div>
 
 <div class="alarm" id="alarm"><span id="alarmTxt"></span><button id="alarmStop">Parar</button></div>
-<div class="night" id="night"><div><div class="clock" id="nClock">--:--</div><p class="nbin" id="nBin"></p><p>Modo noche · toca para despertar</p></div></div>
+<div class="snowfx" id="snow"></div>
+<div class="night" id="night"><div><div class="nlights" id="nLights"><i style="background:#e8492f"></i><i style="background:#f2b33d"></i><i style="background:#2e9e44"></i><i style="background:#f3efe8"></i><i style="background:#e8492f"></i><i style="background:#f2b33d"></i></div><div class="clock" id="nClock">--:--</div><p class="nbin" id="nBin"></p><p>Modo noche · toca para despertar</p></div></div>
 <div class="demo" id="demo" hidden>Vista de ejemplo</div>
 
 <script>
@@ -255,6 +293,7 @@ const goPage=i=>{page=i;pages.scrollTo({left:i*pages.clientWidth,behavior:'smoot
 pages.addEventListener('scroll',()=>{page=Math.round(pages.scrollLeft/Math.max(1,pages.clientWidth))});
 $('goCook').addEventListener('click',()=>goPage(1));
 $('goHome').addEventListener('click',()=>goPage(0));
+document.addEventListener('visibilitychange',()=>document.body.classList.toggle('paused',document.hidden));
 ['touchstart','mousedown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{lastTouch=Date.now()},{passive:true}));
 
 /* Contenedores Greyhound 2026/27 (recogida viernes antes de las 6:00). B = marrón + negro, G = verde */
@@ -268,10 +307,10 @@ const T=[];let tid=0;
 const MAIN={id:0,label:'Temporizador',left:0,end:0,run:false,done:false,main:true};T.push(MAIN);
 const rem=t=>t.run?Math.max(0,t.end-Date.now()):t.left;
 const fmtD=ms=>{const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return h?h+':'+p(m)+':'+p(x):p(m)+':'+p(x)};
-const start=t=>{if(t.left<=0)return;t.run=true;t.done=false;t.end=Date.now()+t.left};
+const start=t=>{if(t.left<=0)return;if(!t.total||t.total<t.left)t.total=t.left;t.run=true;t.done=false;t.end=Date.now()+t.left};
 const pause=t=>{t.left=rem(t);t.run=false};
-const add=(t,min)=>{t.done=false;if(t.run)t.end+=min*6e4;else t.left+=min*6e4};
-const drop=t=>{if(t.main){t.run=false;t.left=0;t.done=false}else T.splice(T.indexOf(t),1)};
+const add=(t,min)=>{t.done=false;t.total=(t.run||t.left>0?(t.total||rem(t)):0)+min*6e4;if(t.run)t.end+=min*6e4;else t.left+=min*6e4};
+const drop=t=>{if(t.main){t.run=false;t.left=0;t.done=false;t.total=0}else T.splice(T.indexOf(t),1)};
 const newT=(label,min)=>{const t={id:++tid,label:label,left:min*6e4,end:0,run:false,done:false};T.push(t);start(t);renderT();goPage(1)};
 let ac=null;
 const audio=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}};
@@ -294,7 +333,7 @@ $('presets').innerHTML=PRESETS.map((p,i)=>'<button class="chip" data-p="'+i+'">'
 $('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;audio();const p=PRESETS[+b.dataset.p];newT(p[0],p[1])});
 const PLAY_I='<path d="M7 4v16l13-8z"/>',PAUSE_I='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
 const renderT=()=>{
-  $('tlist').innerHTML=T.map(t=>'<div class="trow" data-id="'+t.id+'"><div><div class="lab">'+esc(t.label)+'</div><div class="tt">00:00</div></div><div class="acts">'+
+  $('tlist').innerHTML=T.map(t=>'<div class="trow" data-id="'+t.id+'"><span class="ringw"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22" fill="none" stroke="#3a3631" stroke-width="4"/><circle class="rg" cx="26" cy="26" r="22" fill="none" stroke="#e8492f" stroke-width="4" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="138.2"/></svg></span><div><div class="lab">'+esc(t.label)+'</div><div class="tt">00:00</div></div><div class="acts">'+
     (t.main?'<button class="ib txt" data-a="p5">+5</button>':'')+'<button class="ib txt" data-a="p1">+1</button>'+
     '<button class="ib" data-a="go" aria-label="Empezar o pausar"><svg viewBox="0 0 24 24">'+(t.run?PAUSE_I:PLAY_I)+'</svg></button>'+
     '<button class="ib txt" data-a="x" aria-label="'+(t.main?'Reiniciar':'Quitar')+'">'+(t.main?'↺':'✕')+'</button></div></div>').join('');
@@ -308,13 +347,21 @@ const paintT=()=>{
   $('tGo').textContent=MAIN.run?'Pausar':'Empezar';
   const others=T.filter(t=>!t.main&&(t.run||t.left>0)).length;
   $('tState').textContent=MAIN.done?'¡Tiempo!':MAIN.run?'En marcha':others?others+' en modo cocina':'Toca para sumar minutos';
-  document.querySelectorAll('#tlist .trow').forEach(r=>{const t=T.find(x=>x.id===+r.dataset.id);if(!t)return;r.querySelector('.tt').textContent=fmtD(rem(t));r.classList.toggle('run',t.run);r.classList.toggle('done',t.done)});
-  const n=T.filter(t=>t.run).length;$('cState').textContent=n?n+' en marcha':'Elige uno o usa los de la receta';
+  document.querySelectorAll('#tlist .trow').forEach(r=>{const t=T.find(x=>x.id===+r.dataset.id);if(!t)return;r.querySelector('.tt').textContent=fmtD(rem(t));r.querySelector('.rg').setAttribute('stroke-dashoffset',(t.total?138.2*(1-rem(t)/t.total):138.2).toFixed(1));r.classList.toggle('run',t.run);r.classList.toggle('done',t.done)});
+  const n=T.filter(t=>t.run).length;$('goCook').classList.toggle('cooking',n>0);$('cState').textContent=n?n+' en marcha':'Elige uno o usa los de la receta';
 };
 renderT();setInterval(loopT,250);
 
 /* Reloj, modo noche y vuelta a Inicio */
-let wakeUntil=0;
+let wakeUntil=0,toneSet=false;
+/* Tono de fondo según la hora: cálido por la mañana, más profundo al atardecer */
+const TONES=[[7,[38,30,22]],[11,[30,27,24]],[16,[25,24,22]],[19,[24,20,30]],[22,[16,14,12]]];
+const tone=n=>{const v=hourOf(n)+n.getMinutes()/60;let a=TONES[0],b=TONES[TONES.length-1];
+  if(v<=TONES[0][0])b=a;else for(let i=0;i<TONES.length-1;i++)if(v>=TONES[i][0]&&v<=TONES[i+1][0]){a=TONES[i];b=TONES[i+1];break}
+  const t=b[0]===a[0]?0:(v-a[0])/(b[0]-a[0]),c=a[1].map((x,i)=>Math.round(x+(b[1][i]-x)*t));
+  document.body.style.background='rgb('+c.join(',')+')';toneSet=true};
+{const cols=['#e8492f','#f2b33d','#2e9e44','#f3efe8'];let h='<svg width="100%" height="12" viewBox="0 0 100 12" preserveAspectRatio="none" style="position:absolute;top:0;left:0"><path d="M0 2 Q12 9 25 3 T50 3 T75 3 T100 2" fill="none" stroke="#5d5850" stroke-width="0.8"/></svg>';
+ for(let i=0;i<14;i++)h+='<span class="bulb" style="left:'+(2+i*7)+'%;background:'+cols[i%4]+';animation-delay:-'+((i*0.73)%3.2).toFixed(2)+'s"></span>';$('lights').innerHTML=h}
 const busy=()=>T.some(t=>t.run||t.done);
 const tick=()=>{
   const n=new Date(),hm=fmtT(n);
@@ -325,15 +372,31 @@ const tick=()=>{
   $('bin').classList.toggle('on',binOn);
   if(kind){$('binDots').innerHTML=BIN_TXT[kind][1];$('binTxt').textContent='Mañana: '+BIN_TXT[kind][0];$('nBin').textContent='Sacar el contenedor: '+BIN_TXT[kind][0].toLowerCase()}
   $('nBin').classList.toggle('on',binOn);
-  $('night').classList.toggle('on',isNight&&Date.now()>wakeUntil&&!busy()&&page===0);
+  const nightOn=isNight&&Date.now()>wakeUntil&&!busy()&&page===0;
+  $('night').classList.toggle('on',nightOn);
+  document.body.classList.toggle('paused',nightOn||document.hidden);
+  const dk=dayKey(n),md=dk.slice(5),xm=md>='12-01'||md<='01-06';
+  $('clockCard').classList.toggle('xmas',xm);$('nLights').classList.toggle('on',xm);
+  if(xm){const y=+dk.slice(0,4),dd=Math.round((Date.UTC(y,11,25)-Date.UTC(y,+md.slice(0,2)-1,+md.slice(3)))/864e5);
+    $('xline').textContent=md==='12-25'?'¡Feliz Navidad!':md==='12-31'?'¡Feliz fin de año!':md==='01-01'?'¡Feliz Año Nuevo!':dd===1?'Mañana es Navidad':dd>1?'Faltan '+dd+' días para Navidad':''}
+  if(n.getSeconds()===0||!toneSet)tone(n);
   if(page===1&&!busy()&&Date.now()-lastTouch>20*6e4)goPage(0);
 };
 $('night').addEventListener('click',()=>{wakeUntil=Date.now()+6e4;tick()});
 tick();setInterval(tick,1000);
 
 /* Tiempo (Open-Meteo) */
+let fxKind='';
+const weatherFx=(code,wind)=>{
+  const k=(code>=71&&code<=77)||code===85||code===86?'snow':code>=51?'rain'+(code<=57?1:(code===61||code===80)?2:3):wind>=40?'wind':code<=1?'sun':'cloud';
+  if(k===fxKind)return;fxKind=k;const fx=$('fx'),sn=$('snow');let h='';sn.innerHTML='';
+  if(k.indexOf('rain')===0){const n=[0,8,13,18][+k.slice(4)];for(let i=0;i<n;i++)h+='<span class="drop" style="left:'+(3+i*(94/n)).toFixed(1)+'%;animation-duration:'+(1.5+(i%4)*0.3).toFixed(1)+'s;animation-delay:-'+((i*0.41)%2).toFixed(2)+'s"></span>'}
+  if(k==='cloud'||k==='wind'){const d=k==='wind'?9:40;for(let i=0;i<2;i++)h+='<span class="cloudfx'+(k==='wind'?' wind':'')+'" style="top:'+(10+i*34)+'%;animation-duration:'+(d+i*7)+'s;animation-delay:-'+(i*d/2)+'s"></span>'}
+  if(k==='snow'){let f='';for(let i=0;i<24;i++){const s=3+Math.random()*3.5;f+='<span class="flake" style="left:'+Math.round(Math.random()*100)+'%;width:'+s.toFixed(1)+'px;height:'+s.toFixed(1)+'px;opacity:'+(0.35+Math.random()*0.5).toFixed(2)+';animation-duration:'+(9+Math.random()*7).toFixed(1)+'s;animation-delay:-'+(Math.random()*14).toFixed(1)+'s;--dx:'+Math.round(Math.random()*40-20)+'px"></span>'}sn.innerHTML=f}
+  fx.innerHTML=h;
+};
 const icon=c=>{const sun='<circle cx="22" cy="22" r="10" fill="#f2b33d"/>',cloud='<path d="M18 48h28a10 10 0 0 0 0-20 14 14 0 0 0-27-2 11 11 0 0 0-1 22z" fill="#a59d92"/>',drops='<path d="M24 52l-3 7M34 52l-3 7M44 52l-3 7" stroke="#5aa7f0" stroke-width="3.5" stroke-linecap="round"/>';
-  return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(c<=1?'<circle cx="32" cy="32" r="13" fill="#f2b33d"/>':c<=3?sun+cloud:c>=51?cloud+drops:cloud)+'</svg>'};
+  return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(c<=1?'<g class="rays">'+[0,45,90,135,180,225,270,315].map(a=>'<line x1="32" y1="6" x2="32" y2="13" stroke="#f2b33d" stroke-width="3" stroke-linecap="round" transform="rotate('+a+' 32 32)"/>').join('')+'</g><circle cx="32" cy="32" r="12" fill="#f2b33d"/>':c<=3?sun+cloud:c>=51?cloud+drops:cloud)+'</svg>'};
 const label=c=>c===0?'Despejado':c<=2?'Parcialmente nublado':c===3?'Nublado':c<=48?'Niebla':c<=57?'Llovizna':c<=67?'Lluvia':c<=77?'Nieve':c<=82?'Chubascos':'Tormenta';
 const sample=()=>{const b=new Date();b.setMinutes(0,0,0);const t=[],p=[],tmp=[],w=[];
   for(let i=0;i<30;i++){t.push(new Date(b.getTime()+i*36e5).toISOString());tmp.push(Math.round(7+3*Math.sin((i-4)/4)));p.push([5,5,10,20,45,70,80,60,30,15,10,5][i%12]);w.push(3)}
@@ -341,7 +404,7 @@ const sample=()=>{const b=new Date();b.setMinutes(0,0,0);const t=[],p=[],tmp=[],
 let wx=null,apiWarn=null;
 const renderWx=()=>{
   const d=wx;if(!d)return;const c=d.current;
-  $('wxIcon').innerHTML=icon(c.weather_code);$('temp').textContent=Math.round(c.temperature_2m)+'°';
+  $('wxIcon').innerHTML=icon(c.weather_code);weatherFx(c.weather_code,c.wind_speed_10m);$('temp').textContent=Math.round(c.temperature_2m)+'°';
   $('cond').textContent=label(c.weather_code)+(d.sample?' (ejemplo)':'');
   $('feels').textContent='Sensación '+Math.round(c.apparent_temperature)+'° · viento '+Math.round(c.wind_speed_10m)+' km/h';
   const H=d.hourly,from=Math.floor(Date.now()/36e5)*36e5;
@@ -525,7 +588,7 @@ const fitOne=app=>{
   if(window.innerWidth>760&&h>H+2){const k=H/h;app.style.transformOrigin='0 0';app.style.transform='scale('+k+')';app.style.width=(100/k)+'%';app.style.height=(H/k)+'px'}
   else app.style.height=window.innerWidth>760?'':'auto';
 };
-const fit=()=>{fitOne($('appHome'));if(page)pages.scrollLeft=page*pages.clientWidth};
+const fit=()=>{fitOne($('appHome'));fitOne($('appCook'));if(page)pages.scrollLeft=page*pages.clientWidth};
 let fitT;window.addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fit,150)});
 setTimeout(fit,300);setTimeout(fit,2500);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 }

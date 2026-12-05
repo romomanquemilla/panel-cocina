@@ -1,71 +1,348 @@
 {
-  "semana": "Recetas de ejemplo",
-  "recetas": [
+ "semana": "Semana 30 nov – 6 dic",
+ "recetas": [
+  {
+   "id": "sopa-pimenton",
+   "nombre": "Sopa de pimentón asado",
+   "porciones": 8,
+   "ingredientes": [
+    "4 pimentones rojos y amarillos, 1 camote grande, 1 coliflor mediana, 1 cebolla morada y 1 zanahoria",
+    "3 dientes de ajo con piel",
+    "2 cdas de aceite de oliva",
+    "1 cda de curry suave, o 1 cdta de cúrcuma + 1 cdta de comino + 1 cdta de jengibre rallado",
+    "1 lata de garbanzos escurridos",
+    "1 lata de leche de coco light (400 g)",
+    "1 cubo de caldo de verduras + 500 ml de agua",
+    "Sal, pimienta y perejil"
+   ],
+   "pasos": [
     {
-      "id": "budin-zapallo",
-      "nombre": "Budín de zapallo italiano",
-      "porciones": 6,
-      "tiempo": "1 h",
-      "ingredientes": [
-        "4 zapallos italianos (unos 800 g), rallados",
-        "1 cebolla picada fina",
-        "2 dientes de ajo",
-        "4 huevos",
-        "1 taza de leche",
-        "1/2 taza de pan rallado",
-        "100 g de queso rallado",
-        "Sal, pimienta y nuez moscada",
-        "1 cda de aceite"
-      ],
-      "pasos": [
-        { "titulo": "Escurrir el zapallo", "texto": "Ralla el zapallo, sálalo y déjalo en un colador. Luego apriétalo bien para sacar el agua.", "min": 10 },
-        { "titulo": "Sofrito", "texto": "Sofríe la cebolla y el ajo en el aceite hasta que estén transparentes. Agrega el zapallo y cocina 5 minutos más.", "min": 8 },
-        { "titulo": "Mezcla", "texto": "Bate los huevos con la leche, el pan rallado y la mitad del queso. Sazona con sal, pimienta y nuez moscada, y junta todo con el zapallo." },
-        { "titulo": "Hornear", "texto": "Vierte en una fuente aceitada, cubre con el resto del queso y hornea a 180 °C hasta que esté firme y dorado.", "min": 35 },
-        { "titulo": "Reposar", "texto": "Deja reposar antes de cortar para que no se desarme.", "min": 10 }
-      ]
+     "titulo": "Cortar",
+     "texto": "Corten las verduras en trozos de unos 3 cm. Mézclenlas con el aceite, el curry y sal, y agreguen los ajos enteros."
     },
     {
-      "id": "lentejas",
-      "nombre": "Lentejas guisadas (batch)",
-      "porciones": 8,
-      "tiempo": "55 min",
-      "ingredientes": [
-        "400 g de lentejas",
-        "1 cebolla",
-        "1 zanahoria",
-        "1 pimiento rojo",
-        "2 dientes de ajo",
-        "150 g de chorizo en rodajas",
-        "1 cdta de pimentón y 1 de comino",
-        "1 L de caldo",
-        "Sal y aceite"
-      ],
-      "pasos": [
-        { "titulo": "Sofrito", "texto": "Pica la cebolla, la zanahoria, el pimiento y el ajo. Sofríe en aceite a fuego medio.", "min": 8 },
-        { "titulo": "Chorizo y especias", "texto": "Agrega el chorizo, el pimentón y el comino. Revuelve sin que se queme el pimentón.", "min": 2 },
-        { "titulo": "Cocción", "texto": "Suma las lentejas lavadas y el caldo. Cuando hierva, baja el fuego y cocina tapado.", "min": 35 },
-        { "titulo": "Porcionar", "texto": "Prueba de sal. Deja enfriar y reparte en táperes: aguantan 4 días en la nevera o 3 meses congeladas." }
-      ]
+     "titulo": "Asar",
+     "texto": "Ase todo a 190 °C por 35–40 min, dándolo vuelta a la mitad. Las puntas deben quedar doradas.",
+     "min": 35
     },
     {
-      "id": "arroz",
-      "nombre": "Arroz graneado",
-      "porciones": 4,
-      "tiempo": "30 min",
-      "ingredientes": [
-        "2 tazas de arroz",
-        "3 tazas de agua caliente",
-        "1 diente de ajo",
-        "1 cda de aceite",
-        "Sal"
-      ],
-      "pasos": [
-        { "titulo": "Nacarar", "texto": "Sofríe el arroz con el aceite y el ajo, revolviendo, hasta que se vea blanco opaco.", "min": 3 },
-        { "titulo": "Agua", "texto": "Agrega el agua caliente y la sal. Cuando hierva, baja al mínimo y tapa." },
-        { "titulo": "Cocción", "texto": "Cocina tapado sin destapar ni revolver.", "min": 18 },
-        { "titulo": "Reposo", "texto": "Apaga el fuego y deja reposar tapado. Suelta con un tenedor.", "min": 5 }
-      ]
+     "titulo": "Hervir",
+     "texto": "En una olla: las verduras, los ajos exprimidos (sin piel), los garbanzos, la leche de coco y el caldo. Hiervan suave 10 min.",
+     "min": 10
+    },
+    {
+     "titulo": "Licuar",
+     "texto": "Licúen con la minipimer hasta que quede cremosa. Si está muy espesa, agreguen agua."
+    },
+    {
+     "titulo": "Servir",
+     "texto": "Sirvan primero el plato del peque. A los de ustedes, pimienta y chili en escamas o curry picante. Para congelar: en tuppers, dura hasta 3 meses."
     }
-  ]
+   ]
+  },
+  {
+   "id": "bowls-cerdo",
+   "nombre": "Bowls de cerdo al jengibre",
+   "porciones": 4,
+   "ingredientes": [
+    "4 chuletas de cerdo",
+    "Marinada: 3 cdas de soya baja en sodio, 1 cda de miel, 1 cda de jengibre rallado, 2 dientes de ajo rallados, jugo de ½ limón de pica y 1 cda de aceite",
+    "4–5 zanahorias en bastones y 7 coles de Bruselas en mitades",
+    "300 g de arroz basmati",
+    "Salsa: 3 cdas de soya, jugo de 1 limón de pica, 1 cdta de miel, 1 cdta de jengibre rallado y cebollín picado"
+   ],
+   "pasos": [
+    {
+     "titulo": "Marinar",
+     "texto": "Marinen las chuletas mientras se calienta el horno, mínimo 15 min.",
+     "min": 15
+    },
+    {
+     "titulo": "Verduras al horno",
+     "texto": "Pongan las zanahorias y las bruselas en una bandeja con aceite y sal, a 190 °C por 15 min.",
+     "min": 15
+    },
+    {
+     "titulo": "Chuletas",
+     "texto": "Agreguen las chuletas a la bandeja y horneen 15–18 min más, hasta que los jugos salgan claros. Déjenlas reposar 5 min y córtenlas en láminas.",
+     "min": 15
+    },
+    {
+     "titulo": "Arroz",
+     "texto": "Lávenlo y pónganlo con 450 ml de agua hirviendo y sal. Tapen, fuego mínimo 12 min, y 5 min de reposo.",
+     "min": 12
+    },
+    {
+     "titulo": "Armar",
+     "texto": "Cada tupper con arroz, 1 chuleta en láminas y las verduras. La salsa va aparte en frasquitos."
+    },
+    {
+     "titulo": "Congelar",
+     "texto": "Congelen los 4 tuppers. Para comer: a la nevera la noche anterior y microondas 3–4 min."
+    }
+   ]
+  },
+  {
+   "id": "quiche",
+   "nombre": "Quiche de atún y choclo",
+   "porciones": 6,
+   "ingredientes": [
+    "1 lámina de masa shortcrust (molde de 23 cm)",
+    "5 huevos",
+    "150 g de queso crema a temperatura ambiente",
+    "150 ml de leche",
+    "2 latas de atún escurridas",
+    "150 g de choclo",
+    "1 cebolla chica picada",
+    "Sal y pimienta (poca sal)"
+   ],
+   "pasos": [
+    {
+     "titulo": "Base",
+     "texto": "Forren el molde con la masa y pínchenla con un tenedor. Hornéenla sola 10 min a 170 °C.",
+     "min": 10
+    },
+    {
+     "titulo": "Cebolla",
+     "texto": "Mientras tanto, salteen la cebolla hasta que esté blanda.",
+     "min": 5
+    },
+    {
+     "titulo": "Mezcla",
+     "texto": "Batan los huevos con el queso crema y la leche hasta que no queden grumos."
+    },
+    {
+     "titulo": "Armar",
+     "texto": "Repartan el atún desmenuzado, el choclo y la cebolla sobre la base, y viertan la mezcla de huevo."
+    },
+    {
+     "titulo": "Hornear",
+     "texto": "Horneen a 170 °C por 35–40 min, hasta que el centro apenas tiemble.",
+     "min": 35
+    },
+    {
+     "titulo": "Reposar",
+     "texto": "Déjenlo reposar antes de cortar. En la nevera dura 3 días.",
+     "min": 10
+    }
+   ]
+  },
+  {
+   "id": "chuletas-apanadas",
+   "nombre": "Chuletas apanadas al horno",
+   "porciones": 3,
+   "ingredientes": [
+    "3 chuletas de cerdo",
+    "3 cdas de harina",
+    "1 huevo batido",
+    "1 taza de pan rallado con 1 cda de aceite, 1 cdta de pimentón dulce y ½ cdta de orégano",
+    "600 g de papas en cubos y 2 zanahorias en rodajas gruesas"
+   ],
+   "pasos": [
+    {
+     "titulo": "Apanar (día antes)",
+     "texto": "Sequen las chuletas, sálenlas y pásenlas por la harina, el huevo y el pan rallado. Guárdenlas tapadas en la nevera, sin apilar."
+    },
+    {
+     "titulo": "Papas al horno",
+     "texto": "Papas y zanahorias con aceite, sal y romero, a 190 °C por 15 min.",
+     "min": 15
+    },
+    {
+     "titulo": "Chuletas",
+     "texto": "Sobre una rejilla encima de las papas, 20–25 min, dándolas vuelta a la mitad, hasta que los jugos salgan claros. Para el peque, en tiras finas.",
+     "min": 20
+    }
+   ]
+  },
+  {
+   "id": "sopa-pollo",
+   "nombre": "Sopa cremosa de pollo (slow cooker)",
+   "porciones": 8,
+   "ingredientes": [
+    "4 pechugas enteras, crudas y descongeladas",
+    "1 puerro en rodajas y 2 dientes de ajo picados",
+    "1 cda de mantequilla",
+    "3 zanahorias y 2 papas en trozos",
+    "1 cdta de tomillo",
+    "750 ml de caldo de pollo + 250 ml de agua",
+    "250 ml de single cream",
+    "2 cdas de maicena en 4 cdas de agua fría",
+    "Perejil picado, sal y pimienta"
+   ],
+   "pasos": [
+    {
+     "titulo": "Sofrito",
+     "texto": "Salteen el puerro y el ajo en mantequilla en la sartén de hierro.",
+     "min": 5
+    },
+    {
+     "titulo": "Slow cooker",
+     "texto": "Primero las verduras, encima las pechugas, con el tomillo, el caldo y el agua. LOW por 7 h (que no pase de 8 h).",
+     "min": 420
+    },
+    {
+     "titulo": "Licuar",
+     "texto": "Saquen el pollo, licúen las verduras en la olla con la minipimer, desmenucen el pollo y devuélvanlo."
+    },
+    {
+     "titulo": "Separar",
+     "texto": "Separen la mitad para el congelador, sin crema."
+    },
+    {
+     "titulo": "Terminar",
+     "texto": "A la otra mitad, la crema y la maicena, en HIGH hasta que espese. Después el perejil.",
+     "min": 20
+    }
+   ]
+  },
+  {
+   "id": "dal",
+   "nombre": "Dal de mung (slow cooker)",
+   "porciones": 6,
+   "ingredientes": [
+    "250 g de lentejas mung enteras, en remojo desde la noche anterior",
+    "2 cebollas chicas, 3 dientes de ajo y 1 cda de jengibre rallado",
+    "2 zanahorias en cubitos",
+    "1 cdta de cúrcuma y 1 cdta de comino molido",
+    "1 passata (500 g) + 750 ml de agua",
+    "½ cdta de sal y jugo de limón al final",
+    "Adultos: 1 cda de aceite, 1 cdta de semillas de comino, 1 diente de ajo en láminas y chili",
+    "200 g de arroz basmati"
+   ],
+   "pasos": [
+    {
+     "titulo": "Remojo (noche antes)",
+     "texto": "Pongan las mung en remojo con abundante agua. Piquen cebolla, ajo, jengibre y zanahoria y guárdenlos en un tupper."
+    },
+    {
+     "titulo": "Slow cooker",
+     "texto": "Escurran las mung y pónganlas con todo lo demás, menos el limón y lo de los adultos. LOW por 8 h.",
+     "min": 480
+    },
+    {
+     "titulo": "Terminar",
+     "texto": "Aplasten un poco el dal y ajusten sal y limón. Cocinen el arroz."
+    },
+    {
+     "titulo": "Servir",
+     "texto": "Sirvan primero el plato del peque."
+    },
+    {
+     "titulo": "Aceite de los adultos",
+     "texto": "Calienten el aceite con el comino, el ajo y el chili y viértanlo sobre sus platos.",
+     "min": 1
+    }
+   ]
+  },
+  {
+   "id": "noodles",
+   "nombre": "Noodles con huevo y jengibre",
+   "porciones": 3,
+   "ingredientes": [
+    "250 g de noodles secos",
+    "4 huevos",
+    "2 zanahorias en juliana y 1 cebolla chica en pluma",
+    "2 dientes de ajo y 1 cda de jengibre rallado",
+    "2 cdas de soya baja en sodio y 1 cdta de miel",
+    "Cebollín",
+    "Opcional: cubos de pollo del congelador"
+   ],
+   "pasos": [
+    {
+     "titulo": "Noodles",
+     "texto": "Cocínenlos según el paquete y enjuáguenlos con agua fría."
+    },
+    {
+     "titulo": "Huevos",
+     "texto": "En la sartén de hierro, huevos revueltos. Retírenlos."
+    },
+    {
+     "titulo": "Saltear",
+     "texto": "Zanahoria y cebolla 4 min. Luego el ajo, el jengibre y el pollo, si usan, 2 min más.",
+     "min": 4
+    },
+    {
+     "titulo": "Juntar",
+     "texto": "Agreguen los noodles, la soya y la miel, salteen 2 min y vuelvan a poner el huevo.",
+     "min": 2
+    },
+    {
+     "titulo": "Servir",
+     "texto": "Primero el plato del peque. Ustedes agregan más soya, chili y cebollín."
+    }
+   ]
+  },
+  {
+   "id": "chuletas-sarten",
+   "nombre": "Chuletas en sartén con puré",
+   "porciones": 3,
+   "ingredientes": [
+    "3 chuletas, pasadas a la nevera la noche antes",
+    "1 cda de aceite, 1 cda de mantequilla, 2 dientes de ajo aplastados y tomillo",
+    "600 g de papas, leche caliente, mantequilla y sal",
+    "Ensalada o zanahorias"
+   ],
+   "pasos": [
+    {
+     "titulo": "Papas",
+     "texto": "Pongan a hervir las papas peladas en agua con sal.",
+     "min": 20
+    },
+    {
+     "titulo": "Secar",
+     "texto": "Sequen bien las chuletas y sálenlas."
+    },
+    {
+     "titulo": "Sellar",
+     "texto": "Sartén de hierro muy caliente con aceite, 3–4 min por lado según el grosor.",
+     "min": 4
+    },
+    {
+     "titulo": "Mantequilla y reposo",
+     "texto": "Agreguen la mantequilla, el ajo y el tomillo y bañen las chuletas 1 min. Luego reposo.",
+     "min": 5
+    },
+    {
+     "titulo": "Puré",
+     "texto": "Hagan el puré con la leche caliente y la mantequilla. Pimienta para los adultos."
+    }
+   ]
+  },
+  {
+   "id": "cubos-pollo",
+   "nombre": "Cubos de pollo para congelar",
+   "porciones": 0,
+   "ingredientes": [
+    "4–5 pechugas (~1 kg)",
+    "2 cdas de aceite",
+    "1 cdta de ajo en polvo, 1 de pimentón dulce y 1 de orégano",
+    "Muy poca sal"
+   ],
+   "pasos": [
+    {
+     "titulo": "Cortar",
+     "texto": "Cubos de 1,5–2 cm. Para el peque, algunos de 1 cm."
+    },
+    {
+     "titulo": "Condimentar",
+     "texto": "Mézclenlos con el aceite y las especias. Sin picante."
+    },
+    {
+     "titulo": "Cocinar por tandas",
+     "texto": "Sartén de hierro bien caliente, 2–3 tandas sin amontonar, 6–8 min cada una, hasta que no quede nada rosado.",
+     "min": 7
+    },
+    {
+     "titulo": "Enfriar",
+     "texto": "Extendidos en una bandeja, máximo 1 hora."
+    },
+    {
+     "titulo": "Congelar",
+     "texto": "Bandeja al congelador 1–2 horas y luego a bolsas con fecha. Para usar: sartén tapada con un chorrito de agua, 5–6 min.",
+     "min": 60
+    }
+   ]
+  }
+ ]
 }

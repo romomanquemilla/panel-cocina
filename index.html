@@ -229,7 +229,7 @@ h2 span{font:400 13px Inter,sans-serif;color:#a59d92;margin-left:8px}
       <div class="row"><button class="pill go" id="tGo">Empezar</button><button class="pill" id="tReset">Reiniciar</button></div>
     </div>
     <div class="shorts">
-      <a class="short" href="https://keep.google.com/u/0/#LIST/1NtpsrZZk4HUKzq6rxKy7owW3wEr2EeTfXPcEoS_Jft1iU_8B4nANFfaFMKV3SDfvohYr" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h13l6 6v20H7z" fill="#f5b400"/><path d="M20 3v6h6z" fill="#c98f00"/><circle cx="16" cy="16" r="4.5" fill="#fff"/><rect x="14" y="20.5" width="4" height="3" rx="1" fill="#fff"/></svg><span>Compras<small>Lista en Keep</small></span></a>
+      <a class="short" id="keepLink" href="https://keep.google.com/u/0/#LIST/1NtpsrZZk4HUKzq6rxKy7owW3wEr2EeTfXPcEoS_Jft1iU_8B4nANFfaFMKV3SDfvohYr" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h13l6 6v20H7z" fill="#f5b400"/><path d="M20 3v6h6z" fill="#c98f00"/><circle cx="16" cy="16" r="4.5" fill="#fff"/><rect x="14" y="20.5" width="4" height="3" rx="1" fill="#fff"/></svg><span>Compras<small>Lista en Keep</small></span></a>
       <button class="short cookbtn" id="goCook"><span class="potwrap"><span class="steam" style="left:7px"></span><span class="steam" style="left:13px;animation-delay:-.8s"></span><span class="steam" style="left:19px;animation-delay:-1.6s"></span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17h22a11 9 0 0 1-22 0z" fill="#fff"/><rect x="3" y="15" width="26" height="3" rx="1.5" fill="#fff"/></svg></span><span>Cocinar<small>Recetas y tiempos</small></span></button>
     </div>
   </section>
@@ -286,6 +286,8 @@ const store=(k,v)=>{try{if(v)localStorage.setItem(k,v);return localStorage.getIt
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 if(DEMO)$('demo').hidden=false;
+/* En Android abre la app de Keep (sin Fully PLUS): requiere "Open Other URL Schemes" en Fully */
+if(/Android/i.test(navigator.userAgent)){const k=$('keepLink');k.href='intent:#Intent;package=com.google.android.keep;end';k.removeAttribute('target')}
 
 /* Páginas: Inicio y Cocina (deslizar o botones) */
 const pages=$('pages');let page=0,lastTouch=Date.now();

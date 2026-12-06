@@ -1,6 +1,6 @@
 # Panel de cocina: registro de cambios
 
-Cada versión es un commit de este repositorio y tiene su etiqueta (`v2.4`, `v2.3`…). Para volver a una versión, basta con decirle a Claude "vuelve el panel a la v2.2". También se puede hacer a mano, como se explica al final.
+Cada versión corresponde a un commit de este repositorio, identificado por el código de la columna Commit. Para volver a una versión, basta con decirle a Claude "vuelve el panel a la v2.2". También se puede hacer a mano, como se explica al final.
 
 Las recetas semanales (`recetas.json`) no cuentan como versión del panel: cambian cada semana y van en su propio archivo, así que volver a una versión anterior del panel no toca las recetas.
 
@@ -35,10 +35,10 @@ Estas piezas no viven en este repositorio y no cambian al volver a una versión 
 
 ## Volver a una versión a mano
 
-En una terminal, dentro de una copia de este repositorio:
+En una terminal, dentro de una copia de este repositorio, usando el código de la columna Commit (en el ejemplo, la v2.2):
 
 ```
-git checkout v2.2 -- index.html
+git checkout d998782 -- index.html
 git commit -m "Volver a la v2.2"
 git push
 ```

@@ -8,6 +8,7 @@ Las recetas semanales (`recetas.json`) no cuentan como versión del panel: cambi
 
 | Versión | Fecha | Commit | Qué cambió |
 | --- | --- | --- | --- |
+| v2.5 | 2026-12-13 | `ec9b2fd` | Las animaciones del tiempo y las luces navideñas vuelven a verse en la tablet: el ajuste de Android que quita animaciones las estaba apagando. Fechas y horas más robustas en navegadores antiguos. Temporizador de Inicio más minimalista: una fila de +1, +5, +10 y botones de icono. |
 | v2.4 | 2026-12-06 | `a825841` | Anillo de progreso en el temporizador de Inicio. Bombillas navideñas con casquillo y halo que se encienden y apagan. Arreglo: el modo cocina ya no se carga encogido. El modo cocina abre solo la receta del día. |
 | v2.3.1 | 2026-12-05 | `39797f1` | El botón Compras ya no intenta abrir una ventana nueva, que Fully gratis bloquea. |
 | v2.3 | 2026-12-05 | `c5f1dfe` | Compras abre la app de Keep con un enlace `intent:`, que no necesita Fully PLUS. |
@@ -21,6 +22,7 @@ Las recetas semanales (`recetas.json`) no cuentan como versión del panel: cambi
 
 ## Problemas conocidos por versión
 
+- **v2.2 a v2.4:** en la tablet no se veían las animaciones del tiempo ni el parpadeo de las luces, porque Android tenía las animaciones desactivadas por ADB. Se arregló en la v2.5.
 - **v2.2 a v2.3.1:** el modo cocina se cargaba encogido, con la letra muy pequeña. Se arregló en la v2.4. Si hay que volver a una de esas versiones, avísale a Claude para que aplique el arreglo encima.
 
 ## Configuración fuera del código

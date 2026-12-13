@@ -65,7 +65,7 @@ h2 span{font:400 13px Inter,sans-serif;color:#a59d92;margin-left:8px}
 .ev small{display:block;color:#a59d92;font-size:13px}
 .note{font-size:13px;color:#a59d92;margin:4px 0 0}
 .timer{display:flex;flex-direction:column;justify-content:center}
-.tdisp{font:300 60px/1 Sora,sans-serif;letter-spacing:-.03em;white-space:nowrap;margin:4px 0 10px;display:flex;align-items:center;justify-content:center}
+.tdisp{font:300 54px/1 Sora,sans-serif;letter-spacing:-.03em;white-space:nowrap;margin:4px 0 10px;display:flex;align-items:center;justify-content:center}
 .hring{width:56px;height:56px;margin-right:14px;flex:none;transform:rotate(-90deg)}
 .timer:not(.run):not(.done) .hring{opacity:.35}
 .timer.run .tdisp{color:#e8492f}
@@ -73,6 +73,13 @@ h2 span{font:400 13px Inter,sans-serif;color:#a59d92;margin-left:8px}
 @keyframes flash{50%{background:#5a2a20}}
 .row{display:flex;flex-wrap:wrap;justify-content:center}
 .row>*{margin:3px}
+.tctl{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.tchip{min-height:40px;min-width:48px;margin:3px;padding:0 10px;border-radius:12px;border:0;background:rgba(255,255,255,.07);font-weight:600;font-size:15px;color:#d8d2c8}
+.tsep{width:1px;height:26px;background:#3a3631;margin:0 8px}
+.tbtn{width:42px;height:42px;margin:3px;border-radius:50%;border:0;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;padding:0}
+.tbtn svg{width:20px;height:20px;fill:#f3efe8}
+.tbtn.go{background:#e8492f}.tbtn.go svg{fill:#fff}
+.tchip:active,.tbtn:active{transform:scale(.95)}
 .pill{min-height:46px;min-width:60px;padding:0 14px;border-radius:999px;border:1px solid #3a3631;background:transparent;font-weight:600}
 @keyframes spin{to{transform:rotate(1turn)}}
 .pill:active,.ib:active,.chip:active{transform:scale(.96)}
@@ -159,9 +166,9 @@ h2 span{font:400 13px Inter,sans-serif;color:#a59d92;margin-left:8px}
 .wx{position:relative;overflow:hidden}
 .wx>*:not(.fx){position:relative;z-index:1}
 .fx{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0}
-.drop{position:absolute;top:-14px;width:2px;height:12px;background:#5aa7f0;opacity:.45;border-radius:1px;animation:rain linear infinite}
+.drop{position:absolute;top:-14px;width:2px;height:12px;background:#5aa7f0;opacity:.6;border-radius:1px;animation:rain linear infinite}
 @keyframes rain{to{transform:translateY(360px)}}
-.cloudfx{position:absolute;width:90px;height:28px;border-radius:16px;background:rgba(165,157,146,.16);animation:drift linear infinite}
+.cloudfx{position:absolute;width:90px;height:28px;border-radius:16px;background:rgba(165,157,146,.24);animation:drift linear infinite}
 .cloudfx.wind{transform:skewX(-12deg)}
 @keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(640px)}}
 .rays{transform-box:fill-box;transform-origin:center;animation:spin 30s linear infinite}
@@ -180,7 +187,6 @@ h2 span{font:400 13px Inter,sans-serif;color:#a59d92;margin-left:8px}
 .nlights i{display:block;position:relative;width:7px;height:10px;margin:0 9px;border-radius:50% 50% 45% 45%;background:currentColor;opacity:.4}
 .nlights i:after{content:"";position:absolute;left:50%;top:55%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle,currentColor 0%,rgba(0,0,0,0) 68%);opacity:.5}
 .paused *,.paused *:before,.paused *:after{animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){.bulb,.drop,.cloudfx,.rays,.flake,.steam{animation:none}}
 .alarm{position:fixed;left:50%;top:14px;transform:translateX(-50%);display:none;align-items:center;padding:10px 10px 10px 20px;border-radius:999px;background:#e8492f;color:#fff;font:600 20px Sora,sans-serif;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .alarm.on{display:flex}
 .alarm button{margin-left:16px;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:#fff;color:#e8492f;font-weight:700}
@@ -193,7 +199,6 @@ h2 span{font:400 13px Inter,sans-serif;color:#a59d92;margin-left:8px}
 
 @media(max-height:560px){.clock{font-size:80px}.card{padding:11px 15px}.app{grid-gap:12px;padding:12px 14px}.col{grid-gap:12px}.tdisp{font-size:52px}.temp{font-size:38px}.stxt{font-size:19px}}
 @media(max-width:760px){body{overflow:auto}.pages{display:block;height:auto;overflow:visible}.page{height:auto}.app,.cook{grid-template-columns:minmax(0,1fr);height:auto}.cook{grid-template-rows:none}.rbody{grid-template-columns:minmax(0,1fr)}.clock{font-size:72px}.music{grid-template-columns:56px minmax(0,1fr)}.cover{width:56px;height:56px}.music .ctl{grid-column:1/-1;justify-content:center}.night .clock{font-size:96px}}
-@media(prefers-reduced-motion:reduce){.music.playing .cover svg{animation:none}.done{animation:none;outline:4px solid #e8492f}}
 </style>
 </head>
 <body>
@@ -230,8 +235,7 @@ h2 span{font:400 13px Inter,sans-serif;color:#a59d92;margin-left:8px}
     <div class="card timer" id="timer">
       <h2>Temporizador <span id="tState">Toca para sumar minutos</span></h2>
       <div class="tdisp"><svg class="hring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="none" stroke="#3a3631" stroke-width="4"/><circle id="hRing" cx="26" cy="26" r="22" fill="none" stroke="#e8492f" stroke-width="4" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="138.2"/></svg><span id="tDisp">00:00</span></div>
-      <div class="row"><button class="pill" data-add="1">+1</button><button class="pill" data-add="5">+5</button><button class="pill" data-add="10">+10</button><button class="pill" data-add="20">+20</button></div>
-      <div class="row"><button class="pill go" id="tGo">Empezar</button><button class="pill" id="tReset">Reiniciar</button></div>
+      <div class="tctl"><button class="tchip" data-add="1">+1</button><button class="tchip" data-add="5">+5</button><button class="tchip" data-add="10">+10</button><span class="tsep"></span><button class="tbtn go" id="tGo" aria-label="Empezar"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button><button class="tbtn" id="tReset" aria-label="Reiniciar"><svg viewBox="0 0 24 24"><path d="M12 5a7 7 0 1 1-6.6 4.7l1.9.7A5 5 0 1 0 12 7v3L7.5 6 12 2z"/></svg></button></div>
     </div>
     <div class="shorts">
       <a class="short" id="keepLink" href="https://keep.google.com/u/0/#LIST/1NtpsrZZk4HUKzq6rxKy7owW3wEr2EeTfXPcEoS_Jft1iU_8B4nANFfaFMKV3SDfvohYr"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h13l6 6v20H7z" fill="#f5b400"/><path d="M20 3v6h6z" fill="#c98f00"/><circle cx="16" cy="16" r="4.5" fill="#fff"/><rect x="14" y="20.5" width="4" height="3" rx="1" fill="#fff"/></svg><span>Compras<small>Lista en Keep</small></span></a>
@@ -284,8 +288,8 @@ const LAT=53.29,LON=-6.37,NIGHT_FROM=22,NIGHT_TO=7,BIN_FROM=15;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtT=d=>d.toLocaleTimeString('es-IE',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Europe/Dublin'});
-const hourOf=d=>+d.toLocaleString('en-GB',{hour:'2-digit',hour12:false,timeZone:'Europe/Dublin'});
-const dayKey=n=>n.toLocaleDateString('en-CA',{timeZone:'Europe/Dublin'});
+const hourOf=d=>{const h=parseInt(d.toLocaleString('en-GB',{hour:'2-digit',hour12:false,timeZone:'Europe/Dublin'}),10);return isNaN(h)?d.getHours():h%24};
+const dayKey=n=>{const s=n.toLocaleDateString('en-CA',{timeZone:'Europe/Dublin'}),p=x=>String(x).padStart(2,'0');return /^\d{4}-\d\d-\d\d$/.test(s)?s:n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate())};
 const qs=new URLSearchParams(location.search);
 const store=(k,v)=>{try{if(v)localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return v||null}};
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -351,7 +355,7 @@ $('tlist').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(
 const paintT=()=>{
   $('tDisp').textContent=fmtD(rem(MAIN));$('hRing').setAttribute('stroke-dashoffset',(MAIN.total?138.2*(1-rem(MAIN)/MAIN.total):138.2).toFixed(1));
   $('timer').classList.toggle('run',MAIN.run);$('timer').classList.toggle('done',MAIN.done);
-  $('tGo').textContent=MAIN.run?'Pausar':'Empezar';
+  $('tGo').innerHTML='<svg viewBox="0 0 24 24">'+(MAIN.run?PAUSE_I:PLAY_I)+'</svg>';$('tGo').setAttribute('aria-label',MAIN.run?'Pausar':'Empezar');
   const others=T.filter(t=>!t.main&&(t.run||t.left>0)).length;
   $('tState').textContent=MAIN.done?'¡Tiempo!':MAIN.run?'En marcha':others?others+' en modo cocina':'Toca para sumar minutos';
   document.querySelectorAll('#tlist .trow').forEach(r=>{const t=T.find(x=>x.id===+r.dataset.id);if(!t)return;r.querySelector('.tt').textContent=fmtD(rem(t));r.querySelector('.rg').setAttribute('stroke-dashoffset',(t.total?138.2*(1-rem(t)/t.total):138.2).toFixed(1));r.classList.toggle('run',t.run);r.classList.toggle('done',t.done)});

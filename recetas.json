@@ -1,514 +1,807 @@
 {
- "semana": "Semana 6–13 dic",
+ "semana": "Semana 21–27 dic",
  "recetas": [
   {
-   "id": "chili",
-   "dia": "Dom",
-   "fecha": "2026-12-06",
-   "nombre": "Chili con moong",
-   "porciones": 10,
+   "id": "s52-noodles",
+   "dia": "Lun",
+   "fecha": "2026-12-21",
+   "nombre": "Noodles con cerdo y salsa de tahini",
+   "porciones": 3,
    "ingredientes": [
-    "800 g de carne molida de vacuno (o 500 g y congela el resto)",
-    "250 g de moong entero, remojado desde el sábado (si no, 4 h en agua caliente)",
-    "2 cebollas picadas",
-    "3 dientes de ajo",
-    "1 pimiento rojo en cubos",
-    "1 zanahoria rallada",
-    "2 latas de tomate picado",
-    "2 cdas de pasta de tomate",
-    "1 cdta de comino, 1 de cilantro molido y 1 de pimentón dulce",
-    "½ cdta de orégano",
-    "300 ml de caldo bajo en sal",
-    "Solo adultos: 1–2 cdtas de chili en polvo o chipotle",
-    "Sal y aceite"
+    "4 chuletas de cerdo deshuesadas (400–500 g)",
+    "200–250 g de dry egg noodles",
+    "1 pimentón en tiras",
+    "2 zanahorias en bastones finos",
+    "1 cebolla en pluma",
+    "3 cebollines (lo blanco y lo verde por separado)",
+    "2 dientes de ajo laminados",
+    "Marinada: 1 cda de soya, 1 cdta de maicena y 1 cdta de aceite",
+    "Salsa: 2 cdas de tahini, 2 de soya, 1 de Worcestershire, 1 de miel, jugo de ½ limón y 3–4 cdas de agua caliente",
+    "Aceite neutro",
+    "Solo adultos: chili flakes"
    ],
    "pasos": [
     {
-     "titulo": "Dorar la carne",
-     "texto": "Sartén de hierro bien caliente con un chorrito de aceite. Dora la carne en dos tandas, sin revolver al principio. Pásala a la slow cooker.",
-     "min": 10
-    },
-    {
-     "titulo": "Sofrito",
-     "texto": "En la misma sartén: cebolla, pimiento, zanahoria y ajo hasta que estén blandos.",
-     "min": 8
-    },
-    {
-     "titulo": "Especias suaves",
-     "texto": "Comino, cilantro, pimentón, orégano y pasta de tomate. Revuelve sin que se queme. Todavía sin chili.",
-     "min": 1
-    },
-    {
-     "titulo": "Slow cooker",
-     "texto": "Junta todo con el moong escurrido, las latas de tomate y el caldo. LOW por 8 h. El moong tiene que quedar blando.",
-     "min": 480
-    },
-    {
-     "titulo": "Porción del niño",
-     "texto": "Antes de picantear, separa 3 porciones chicas: dos a la nevera (lunes y jueves) y una al congelador."
-    },
-    {
-     "titulo": "Picante para adultos",
-     "texto": "Agrega el chili o chipotle al resto, prueba de sal y deja destapado en HIGH para que espese.",
-     "min": 20
-    },
-    {
-     "titulo": "Porcionar",
-     "texto": "Enfría y reparte en táperes. 4 días en la nevera; lo que sobre, al congelador."
-    }
-   ],
-   "tiempo": "25 min + 8 h"
-  },
-  {
-   "id": "quinoa",
-   "dia": "Dom",
-   "fecha": "2026-12-06",
-   "nombre": "Quinoa para la semana",
-   "porciones": 0,
-   "ingredientes": [
-    "2 tazas de quinoa",
-    "4 tazas de agua",
-    "Sal"
-   ],
-   "pasos": [
-    {
-     "titulo": "Enjuagar",
-     "texto": "Lava la quinoa en un colador fino, frotándola, para quitarle el amargor."
-    },
-    {
-     "titulo": "Hervir",
-     "texto": "En una olla con el agua y la sal. Cuando hierva, baja al mínimo y tapa.",
+     "titulo": "Cortar y marinar",
+     "texto": "Quita la grasa y corta las chuletas en tiras finas, contra la fibra. Mézclalas con la soya, la maicena y el aceite, y déjalas reposar.",
      "min": 15
     },
     {
-     "titulo": "Reposar",
-     "texto": "Apaga el fuego y déjala tapada. Suéltala con un tenedor.",
+     "titulo": "Salsa",
+     "texto": "En un pocillo, bate el tahini con la soya, la Worcestershire, la miel y el limón. Agrega el agua caliente de a poco hasta que quede como una crema líquida."
+    },
+    {
+     "titulo": "Noodles",
+     "texto": "Cuécelos según el paquete, pásalos por agua fría y escúrrelos con un hilo de aceite para que no se peguen.",
      "min": 5
     },
     {
-     "titulo": "Guardar",
-     "texto": "Extiéndela en una bandeja para que enfríe rápido y a la nevera. Dura 4–5 días."
-    }
-   ],
-   "tiempo": "25 min"
-  },
-  {
-   "id": "fusilli",
-   "dia": "Lun",
-   "fecha": "2026-12-07",
-   "nombre": "Fusilli con atún",
-   "porciones": 1,
-   "ingredientes": [
-    "120 g de fusilli",
-    "1 lata de atún",
-    "½ lata de tomate picado",
-    "1 puñado de espinaca",
-    "1 diente de ajo",
-    "Aceite, sal y un poco de limón"
-   ],
-   "pasos": [
-    {
-     "titulo": "Pasta",
-     "texto": "Cuece el fusilli en agua con sal. Guarda media taza del agua de cocción.",
-     "min": 10
+     "titulo": "Dorar el cerdo",
+     "texto": "Sartén de hierro muy caliente con aceite. Dora las tiras en dos tandas, sin moverlas al principio, hasta que no quede nada rosado. Resérvalas.",
+     "min": 4
     },
     {
-     "titulo": "Salsa",
-     "texto": "Sofríe el ajo, agrega el tomate y deja reducir. Suma el atún escurrido y la espinaca hasta que se marchite.",
-     "min": 6
+     "titulo": "Saltear las verduras",
+     "texto": "En la misma sartén, a fuego alto: cebolla, zanahoria y pimentón. Al final, el ajo y lo blanco del cebollín. Tienen que quedar crujientes.",
+     "min": 4
     },
     {
      "titulo": "Juntar",
-     "texto": "Mezcla la pasta con la salsa y un chorrito del agua de cocción. Termina con limón."
+     "texto": "Vuelve el cerdo a la sartén, agrega los noodles y la salsa, y revuelve hasta que todo brille.",
+     "min": 2
+    },
+    {
+     "titulo": "Servir",
+     "texto": "Primero el plato del niño, con los noodles cortados con tijera. Los adultos, con lo verde del cebollín y chili flakes. Va con el coleslaw asiático."
+    }
+   ],
+   "tiempo": "35 min"
+  },
+  {
+   "id": "s52-coleslaw",
+   "dia": "Lun",
+   "fecha": "2026-12-21",
+   "nombre": "Coleslaw asiático",
+   "porciones": 6,
+   "ingredientes": [
+    "½ repollo morado chico, en juliana muy fina",
+    "2 zanahorias ralladas",
+    "2 cebollines en rodajas finas",
+    "Aliño: 2 cdas de tahini, 1 de soya, jugo de ½ limón, 1 cdta de miel y 2–3 cdas de agua"
+   ],
+   "pasos": [
+    {
+     "titulo": "Cortar",
+     "texto": "El repollo lo más fino posible, la zanahoria rallada y el cebollín. Mezcla todo en un bowl."
+    },
+    {
+     "titulo": "Aliño",
+     "texto": "Bate el tahini con la soya, el limón y la miel, y aligéralo con agua hasta que quede como yogur líquido. Guárdalo aparte en un frasco."
+    },
+    {
+     "titulo": "Guardar",
+     "texto": "Las verduras sin aliñar, en un táper con una hoja de papel absorbente. Duran 3 días en la nevera, así que alcanzan hasta el miércoles."
+    },
+    {
+     "titulo": "Servir",
+     "texto": "Sácalo 10 minutos antes para que no esté helado y aliña solo lo que se vaya a comer. Al niño, poquito y bien fino."
     }
    ],
    "tiempo": "15 min"
   },
   {
-   "id": "salmon",
-   "dia": "Mar",
-   "fecha": "2026-12-08",
-   "nombre": "Salmón glaseado con noodles",
-   "porciones": 3,
+   "id": "s52-ragu",
+   "dia": "Lun",
+   "fecha": "2026-12-21",
+   "nombre": "Ragú de lentejas rojas (batch)",
+   "porciones": 6,
    "ingredientes": [
-    "1 medio lado de salmón",
-    "200 g de dry noodles",
-    "2 cdas de soja baja en sal",
-    "1 cda de miel",
-    "1 diente de ajo rallado",
-    "1 pimiento rojo en tiras",
-    "1 zanahoria en bastones",
-    "1 brócoli chico en floretes",
-    "2 cebollines",
-    "Semillas de sésamo",
+    "250 g de lentejas rojas, lavadas",
+    "1 cebolla picada fina",
+    "1 zanahoria rallada",
+    "2 dientes de ajo picados",
+    "1 passata",
+    "1 lata de tomate picado",
+    "1 cda de Worcestershire",
+    "1 cdta de pimentón dulce y 1 de orégano (si tienes)",
+    "400 ml de caldo de verduras bajo en sal",
+    "2 cdas de aceite de oliva",
+    "Sal y pimienta"
+   ],
+   "pasos": [
+    {
+     "titulo": "Sofrito",
+     "texto": "En el dutch oven, a fuego medio, el aceite con la cebolla y la zanahoria hasta que estén blandas. Agrega el ajo el último minuto.",
+     "min": 8
+    },
+    {
+     "titulo": "Especias",
+     "texto": "El pimentón y el orégano, 30 segundos revolviendo para que no se quemen."
+    },
+    {
+     "titulo": "Cocinar",
+     "texto": "Agrega las lentejas, la passata, el tomate, el caldo y la Worcestershire. Cuando hierva, baja al mínimo y deja semitapado, revolviendo cada tanto. Si se pega, un chorrito de agua.",
+     "min": 30
+    },
+    {
+     "titulo": "Probar",
+     "texto": "Las lentejas tienen que quedar deshechas, como una boloñesa espesa. Sal y pimienta."
+    },
+    {
+     "titulo": "Congelar",
+     "texto": "Reparte en 2 táperes anchos para que enfríe rápido y, ya tibio, al congelador: uno para el sábado y otro para el domingo."
+    },
+    {
+     "titulo": "Para mañana",
+     "texto": "Aprovecha de dejar armado en la nevera el táper del dal (receta del martes) y pasa el chili de moong del congelador a la nevera."
+    }
+   ],
+   "tiempo": "15 min + 30 min"
+  },
+  {
+   "id": "s52-dal",
+   "dia": "Mar",
+   "fecha": "2026-12-22",
+   "nombre": "Dal de lentejas rojas y butternut",
+   "porciones": 6,
+   "ingredientes": [
+    "300 g de lentejas rojas, lavadas",
+    "½ butternut en cubos de 2 cm",
+    "1 cebolla picada",
+    "3 dientes de ajo picados",
+    "1 lata de tomate picado",
+    "1 cdta de cúrcuma y 1½ de comino molido",
+    "900 ml de caldo de verduras bajo en sal",
+    "Tadka: 1 cda de aceite, 1 nuez de mantequilla, 2 dientes de ajo laminados, ½ cdta de comino y ½ de pimentón dulce",
+    "Para servir: arroz, yogur natural y limón",
     "Solo adultos: chili flakes"
    ],
    "pasos": [
     {
-     "titulo": "Porcionar el salmón",
-     "texto": "3 porciones: dos de adulto y una más chica para el niño. Saca las espinas finas con una pinza."
+     "titulo": "Lunes noche: armar",
+     "texto": "En un táper, la cebolla, el butternut, el ajo, la cúrcuma y el comino. A la nevera."
     },
     {
-     "titulo": "Noodles",
-     "texto": "Según el paquete, pásalos por agua fría y escúrrelos con un hilo de aceite.",
-     "min": 5
-    },
-    {
-     "titulo": "Glaseado",
-     "texto": "Mezcla la soja, la miel y el ajo en un pocillo."
-    },
-    {
-     "titulo": "Salmón",
-     "texto": "Sartén de hierro bien caliente con poco aceite. Piel hacia abajo y no lo muevas.",
-     "min": 4
-    },
-    {
-     "titulo": "Dar vuelta y glasear",
-     "texto": "Da vuelta, 2 min, agrega el glaseado y báñalo hasta que brille.",
-     "min": 3
-    },
-    {
-     "titulo": "Saltear",
-     "texto": "En la misma sartén: brócoli, zanahoria y pimiento. Agrega los noodles y lo que quede del glaseado.",
-     "min": 5
-    },
-    {
-     "titulo": "Servir",
-     "texto": "Niño: salmón sin piel y noodles simples. Adultos: cebollín, sésamo y chili. Esta noche: remoja 1 taza de moong para el khichdi y 150 g aparte para germinar."
-    }
-   ],
-   "tiempo": "25 min"
-  },
-  {
-   "id": "khichdi",
-   "dia": "Mié",
-   "fecha": "2026-12-09",
-   "nombre": "Khichdi de moong y quinoa",
-   "porciones": 5,
-   "ingredientes": [
-    "1 taza de moong entero, remojado desde el martes",
-    "½ taza de quinoa enjuagada",
-    "1 cebolla picada",
-    "1 zanahoria en cubos",
-    "2 tazas de zapallo butternut en cubos",
-    "1 cdta de cúrcuma",
-    "1 cdta de comino molido y ½ de cilantro molido",
-    "1,5 L de agua o caldo bajo en sal",
-    "Tadka: 2 cdas de ghee o mantequilla, 1 cdta de semillas de comino, 1 diente de ajo",
-    "Limón, cilantro fresco y sal"
-   ],
-   "pasos": [
-    {
-     "titulo": "Mañana: cargar",
-     "texto": "Todo a la slow cooker salvo el tadka, el limón y el cilantro. LOW por 8 h. Escurre también el moong para germinar y tápalo con un paño húmedo.",
+     "titulo": "Martes mañana: slow cooker",
+     "texto": "Vacía el táper en la slow cooker, agrega las lentejas, el tomate y el caldo, y revuelve. LOW por 7–8 h.",
      "min": 480
     },
     {
      "titulo": "Revisar",
-     "texto": "Revuelve: debe quedar como un risotto espeso. Si está seco, agua caliente. Prueba de sal."
+     "texto": "Revuelve y aplasta algunos cubos de butternut contra la pared para espesar. Si está muy denso, agua caliente. Prueba de sal."
     },
     {
      "titulo": "Tadka",
-     "texto": "Ghee caliente con las semillas de comino y el ajo laminado hasta que se doren. Vierte sobre el khichdi.",
+     "texto": "En una sartén chica, el aceite y la mantequilla con el ajo hasta que apenas se dore. Apaga el fuego, agrega el comino y el pimentón, y viértelo enseguida sobre el dal.",
      "min": 2
     },
     {
-     "titulo": "Servir",
-     "texto": "Limón y cilantro encima. El niño, tal cual; los adultos, chili flakes en su plato."
+     "titulo": "Martes: el niño",
+     "texto": "Su porción con arroz o pan, mientras ustedes comen el chili."
+    },
+    {
+     "titulo": "Guardar",
+     "texto": "Enfría y a la nevera para el almuerzo del miércoles. Si después sobra, congélalo en porciones."
+    },
+    {
+     "titulo": "Miércoles: servir",
+     "texto": "Recalienta hasta que hierva, con un chorrito de agua. Arroz, una cucharada de yogur y limón. Chili flakes solo en los platos de los adultos. Va con la ensalada tibia de zanahoria."
     }
    ],
    "tiempo": "10 min + 8 h"
   },
   {
-   "id": "quesadillas",
-   "dia": "Jue",
-   "fecha": "2026-12-10",
-   "nombre": "Quesadillas de chili",
+   "id": "s52-chili",
+   "dia": "Mar",
+   "fecha": "2026-12-22",
+   "nombre": "Chili de moong y ensalada a la chilena",
    "porciones": 3,
    "ingredientes": [
-    "8 tortillas de trigo",
-    "El chili que sobró y la porción suave del niño",
-    "2 puñados grandes de queso rallado",
-    "Lechuga, tomate y pepino",
-    "Yogur natural y palta"
+    "2 porciones de chili de moong (del congelador)",
+    "Dal del slow cooker para el niño",
+    "2 tomates o 250 g de tomates cherry",
+    "1 pepino",
+    "½ cebolla morada en pluma muy fina",
+    "Jugo de ½ limón, aceite de oliva y sal",
+    "Cebollín picado",
+    "Yogur natural para el niño"
    ],
    "pasos": [
     {
+     "titulo": "Lunes noche",
+     "texto": "Pasa el chili del congelador a la nevera para que se descongele."
+    },
+    {
+     "titulo": "Amortiguar la cebolla",
+     "texto": "La pluma de cebolla en agua fría con una pizca de sal, para que pierda lo picante. Escúrrela bien.",
+     "min": 10
+    },
+    {
+     "titulo": "Ensalada",
+     "texto": "Tomate en gajos, pepino en medias lunas y la cebolla. Reserva unos bastones de pepino para el niño. Aliña al servir con limón, aceite, sal y cebollín."
+    },
+    {
      "titulo": "Calentar el chili",
-     "texto": "El de adultos y, aparte, el suave del niño, hasta que estén bien espesos.",
-     "min": 5
-    },
-    {
-     "titulo": "Armar",
-     "texto": "Sobre media tortilla, chili y queso, y dobla. Las del niño con su chili suave."
-    },
-    {
-     "titulo": "Dorar",
-     "texto": "Sartén de hierro seca a fuego medio, por ambos lados hasta que se derrita el queso (cada tanda).",
-     "min": 3
+     "texto": "En una olla tapada a fuego medio, revolviendo, hasta que hierva parejo y esté muy caliente por dentro.",
+     "min": 10
     },
     {
      "titulo": "Servir",
-     "texto": "En triángulos, con la ensalada, el yogur y la palta."
+     "texto": "Adultos: chili con la ensalada. Niño: dal con arroz o pan, y bastones de pepino para mojar en yogur."
     }
    ],
    "tiempo": "20 min"
   },
   {
-   "id": "masa-pizza",
-   "dia": "Jue",
-   "fecha": "2026-12-10",
-   "nombre": "Masa de pizza (noche)",
-   "porciones": 0,
+   "id": "s52-tibia",
+   "dia": "Mié",
+   "fecha": "2026-12-23",
+   "nombre": "Ensalada tibia de zanahoria y Vegrill",
+   "porciones": 3,
    "ingredientes": [
-    "500 g de harina de fuerza",
-    "7 g de levadura seca",
-    "325 ml de agua tibia",
-    "10 g de sal",
-    "1 cda de aceite de oliva"
+    "4 zanahorias en bastones",
+    "1 cdta de comino molido",
+    "Aceite de oliva y sal",
+    "1 paquete de Vegrill (2 discos)",
+    "2 puñados de espinaca baby",
+    "Hojas de menta",
+    "Aliño: 1 cda de tahini, jugo de ½ limón, 1 cdta de miel y agua"
    ],
    "pasos": [
     {
-     "titulo": "Amasar",
-     "texto": "Kenwood con gancho: harina, levadura y agua a velocidad mínima 2 min. Agrega sal y aceite y amasa a velocidad 1 hasta que quede lisa.",
-     "min": 8
+     "titulo": "Zanahorias al horno",
+     "texto": "En una bandeja con aceite, comino y sal, a 200 °C. Dales vuelta a la mitad.",
+     "min": 25
     },
     {
-     "titulo": "A la nevera",
-     "texto": "3 bollos en táperes aceitados, a la nevera hasta el viernes."
-    }
-   ],
-   "tiempo": "15 min"
-  },
-  {
-   "id": "ensalada-moong",
-   "dia": "Vie",
-   "fecha": "2026-12-11",
-   "nombre": "Ensalada de moong germinado",
-   "porciones": 2,
-   "ingredientes": [
-    "150 g de moong germinado (desde el martes)",
-    "2 tazas de quinoa cocida",
-    "4 huevos",
-    "1 pepino",
-    "2 tomates",
-    "1 palta o un poco de feta",
-    "Jugo de 1 limón y aceite de oliva",
-    "½ cdta de comino tostado, sal y pimienta"
-   ],
-   "pasos": [
-    {
-     "titulo": "Germinar (mié a vie)",
-     "texto": "Moong en un colador tapado con un paño húmedo; enjuágalo mañana y noche. El viernes tendrá brotes de 1 cm."
+     "titulo": "Aliño",
+     "texto": "Bate el tahini con el limón y la miel, y aligéralo con agua hasta que caiga de la cuchara."
     },
     {
-     "titulo": "Blanquear",
-     "texto": "Los brotes 1 minuto en agua hirviendo y luego en agua fría. Más seguro que crudos.",
-     "min": 1
+     "titulo": "Cortar el Vegrill",
+     "texto": "Cada disco en 4 tajadas o en cubos de 2 cm. Sécalos con papel absorbente."
     },
     {
-     "titulo": "Huevos",
-     "texto": "Cuécelos y enfríalos en agua fría.",
-     "min": 9
+     "titulo": "Dorar el Vegrill",
+     "texto": "Sartén a fuego medio (no al máximo, para que no se derrita) con un hilo de aceite. 2–3 min por lado sin moverlos y una sola vuelta. Al final, unas gotas de limón.",
+     "min": 5
     },
     {
      "titulo": "Armar",
-     "texto": "Brotes, quinoa, pepino y tomate. Aliña con limón, aceite, comino, sal y pimienta. Encima los huevos en mitades y la palta."
+     "texto": "Espinaca de base, las zanahorias tibias encima para que la marchiten un poco, el Vegrill recién hecho, menta y el aliño. Va junto al dal."
+    },
+    {
+     "titulo": "El niño",
+     "texto": "Zanahoria blanda y el Vegrill en trocitos chicos."
     }
    ],
-   "tiempo": "15 min"
+   "tiempo": "35 min"
   },
   {
-   "id": "pizza",
-   "dia": "Vie",
-   "fecha": "2026-12-11",
-   "nombre": "Pizza casera",
-   "porciones": 3,
+   "id": "s52-sopa",
+   "dia": "Mié",
+   "fecha": "2026-12-23",
+   "nombre": "Sopa turca de lentejas rojas (batch)",
+   "porciones": 6,
    "ingredientes": [
-    "Los 3 bollos de masa del jueves",
-    "1 lata de tomate picado, 1 diente de ajo, orégano, sal y aceite",
-    "Queso rallado (guarda un poco para el penne)",
-    "Jamón, champiñones o pimiento"
+    "300 g de lentejas rojas, lavadas",
+    "1 cebolla picada",
+    "2 zanahorias picadas",
+    "1 papa chica en cubos",
+    "2 dientes de ajo",
+    "1½ cdta de comino y 1 de pimentón dulce",
+    "1,6 L de caldo de verduras bajo en sal",
+    "2 cdas de aceite de oliva",
+    "Para servir: limón, menta, 30 g de mantequilla y 1 cdta de pimentón dulce",
+    "Solo adultos: chili flakes",
+    "Sal y pimienta"
    ],
    "pasos": [
     {
-     "titulo": "Temperar",
-     "texto": "Saca los bollos de la nevera y déjalos a temperatura ambiente.",
-     "min": 90
+     "titulo": "Sofrito",
+     "texto": "En el dutch oven, el aceite con la cebolla y la zanahoria hasta que estén blandas. El último minuto, el ajo, el comino y el pimentón.",
+     "min": 8
     },
     {
-     "titulo": "Salsa",
-     "texto": "Tritura el tomate con el ajo, el orégano, la sal y un hilo de aceite. No se cocina."
+     "titulo": "Hervir",
+     "texto": "Agrega las lentejas, la papa y el caldo. Cuando hierva, baja a fuego suave y deja semitapado hasta que todo esté deshecho.",
+     "min": 25
     },
     {
-     "titulo": "Precalentar",
-     "texto": "Horno al máximo con la bandeja dentro.",
-     "min": 20
+     "titulo": "Licuar",
+     "texto": "Con mixer de mano, o en la licuadora por tandas y con cuidado con el vapor, hasta que quede cremosa. Si está espesa, agua caliente. Sal y pimienta."
     },
     {
-     "titulo": "Hornear",
-     "texto": "Estira sobre papel, salsa, queso y toppings, y a la bandeja caliente (cada pizza).",
-     "min": 9
+     "titulo": "Guardar",
+     "texto": "Enfría en táperes y a la nevera: 3 porciones para el almuerzo del jueves y 3 para la cena del viernes."
+    },
+    {
+     "titulo": "Servir",
+     "texto": "Recalienta hasta que hierva. Derrite la mantequilla con el pimentón y pon un chorrito en cada plato; chili flakes solo a los adultos. Menta y limón exprimido al momento."
     }
    ],
-   "tiempo": "90 min + 30 min"
+   "tiempo": "10 min + 35 min"
   },
   {
-   "id": "penne",
-   "dia": "Sáb",
-   "fecha": "2026-12-12",
-   "nombre": "Penne al horno",
-   "porciones": 4,
-   "ingredientes": [
-    "300 g de penne",
-    "1 lata de tomate picado",
-    "½ cebolla y 1 diente de ajo",
-    "1 zucchini o 2 puñados de espinaca",
-    "El queso rallado que quede",
-    "Orégano, sal y aceite"
-   ],
-   "pasos": [
-    {
-     "titulo": "Pasta",
-     "texto": "Cuécelo 2 minutos menos de lo que dice el paquete y escúrrelo.",
-     "min": 9
-    },
-    {
-     "titulo": "Salsa",
-     "texto": "Sofríe cebolla y ajo, agrega la verdura y el tomate, y deja reducir.",
-     "min": 10
-    },
-    {
-     "titulo": "Horno tapado",
-     "texto": "Pasta y salsa en una fuente, queso encima, tapado con aluminio a 190 °C.",
-     "min": 10
-    },
-    {
-     "titulo": "Gratinar",
-     "texto": "Destapa y deja que el queso se dore.",
-     "min": 10
-    }
-   ],
-   "tiempo": "40 min"
-  },
-  {
-   "id": "shakshuka",
-   "dia": "Sáb",
-   "fecha": "2026-12-12",
+   "id": "s52-shakshuka",
+   "dia": "Mié",
+   "fecha": "2026-12-23",
    "nombre": "Shakshuka",
    "porciones": 3,
    "ingredientes": [
     "6 huevos",
     "2 latas de tomate picado",
-    "1 cebolla y 1 pimiento rojo",
+    "1 cebolla picada",
     "2 dientes de ajo",
     "1 cdta de comino y 1 de pimentón dulce",
-    "Pan para mojar",
-    "Feta o yogur, y cilantro",
+    "Aceite de oliva y sal",
+    "Pan para mojar (congela la mitad para el domingo)",
+    "Yogur natural y cebollín",
     "Solo adultos: chili flakes"
    ],
    "pasos": [
     {
      "titulo": "Sofrito",
-     "texto": "En la sartén de hierro: cebolla, pimiento y ajo.",
+     "texto": "En la sartén de hierro, el aceite con la cebolla hasta que esté blanda, y el ajo al final.",
      "min": 8
     },
     {
      "titulo": "Salsa",
-     "texto": "Comino, pimentón y tomates hasta que espese.",
+     "texto": "Comino, pimentón y los tomates, con sal. Deja que espese a fuego medio.",
      "min": 10
     },
     {
      "titulo": "Huevos",
-     "texto": "6 huecos, un huevo en cada uno, tapado a fuego bajo. El del niño, con la yema firme.",
+     "texto": "Haz 6 huecos. Casca primero el huevo del niño, en un borde, y luego los demás. Tapa y deja a fuego bajo. El del niño se sirve cuando la clara y la yema estén firmes.",
      "min": 7
     },
     {
      "titulo": "Servir",
-     "texto": "Feta o yogur y cilantro. Chili flakes solo del lado de los adultos. Con pan."
+     "texto": "Yogur y cebollín encima, y chili flakes solo del lado de los adultos. Con pan."
     }
    ],
    "tiempo": "30 min"
   },
   {
-   "id": "pollo-asado",
-   "dia": "Dom",
-   "fecha": "2026-12-13",
-   "nombre": "Pollo asado a la bandeja",
-   "porciones": 4,
+   "id": "s52-wellington-armar",
+   "dia": "Mié",
+   "fecha": "2026-12-23",
+   "nombre": "Beef Wellington: armar",
+   "porciones": 3,
    "ingredientes": [
-    "1 pollo entero chico",
-    "1 kg de papas en trozos",
-    "3 zanahorias",
-    "1 cebolla en cuartos",
-    "1 cabeza de ajo",
-    "1 limón",
-    "Pimentón dulce, romero o tomillo, sal y aceite"
+    "Sirloin roast (unos 1,3 kg): el centro, de 700–800 g, para el Wellington",
+    "400 g de champiñones, picados muy finos",
+    "½ cebolla picada muy fina",
+    "2 dientes de ajo picados",
+    "Las hojas de 4 ramitas de tomillo",
+    "1 nuez de mantequilla y aceite",
+    "6–8 lonjas de jamón serrano o Parma",
+    "1 cda de mostaza Dijon",
+    "1 rollo de hojaldre ready-rolled, frío",
+    "Sal, pimienta negra y papel film"
    ],
    "pasos": [
     {
-     "titulo": "Preparar",
-     "texto": "Seca el pollo, úntalo con aceite, sal y pimentón, limón partido dentro. Rodéalo con papas, zanahorias, cebolla y ajo."
+     "titulo": "Recortar",
+     "texto": "Saca la carne del envase (y de la malla, si trae) y sécala con papel. Quítale casi toda la capa de grasa y guárdala para las papas. Corta el centro más parejo, de 700–800 g. La punta que sobra va a la nevera, bien envuelta, para los bifes del viernes."
     },
     {
-     "titulo": "Tapado",
-     "texto": "Con papel aluminio a 180 °C.",
-     "min": 40
+     "titulo": "Sellar",
+     "texto": "Sal y pimienta. Sartén de hierro muy caliente con un poco de aceite: dora todos los lados y las puntas, 1–2 min cada uno. Solo por fuera.",
+     "min": 6
     },
     {
-     "titulo": "Destapado",
-     "texto": "Quita el aluminio y da vuelta las papas. Listo cuando el jugo del muslo sale transparente (75 °C).",
-     "min": 35
+     "titulo": "Mostaza",
+     "texto": "Pasa la carne a una rejilla. Todavía tibia, úntala con mostaza por todos lados menos un extremo, que será el del niño. Déjala enfriar."
+    },
+    {
+     "titulo": "Duxelles",
+     "texto": "En la misma sartén, la mantequilla con la cebolla y el ajo. Agrega los champiñones y el tomillo, y cocina a fuego medio-alto, revolviendo, hasta que se evapore todo el líquido y quede una pasta seca. Sal. Extiéndela en un plato para que se enfríe del todo.",
+     "min": 15
+    },
+    {
+     "titulo": "Envolver en jamón",
+     "texto": "Sobre un trozo grande de film, las lonjas de jamón superpuestas formando un rectángulo. Encima, una capa pareja de duxelles fría. Pon la carne en un borde, enrolla apretado con el film y cierra las puntas como un caramelo. A la nevera para que tome forma.",
+     "min": 30
+    },
+    {
+     "titulo": "Hojaldre",
+     "texto": "Desenrolla el hojaldre frío sobre su papel. Quítale el film a la carne, ponla en un borde y enrolla. La unión queda abajo y en una sola capa doble; recorta lo que sobre. Sella las puntas apretándolas y doblándolas hacia abajo. Con un recorte, haz una estrella sobre el extremo del niño."
+    },
+    {
+     "titulo": "Nevera hasta mañana",
+     "texto": "En una bandeja, sobre su papel, a la nevera hasta la hora de hornear (máximo 24 h). Guarda los recortes de masa envueltos para el jueves."
+    }
+   ],
+   "tiempo": "1 h + noche en la nevera"
+  },
+  {
+   "id": "s52-adelantar",
+   "dia": "Mié",
+   "fecha": "2026-12-23",
+   "nombre": "Papas, gravy y grasa: adelantar",
+   "porciones": 3,
+   "ingredientes": [
+    "1,3 kg de papas Rooster, peladas (para Nochebuena y el viernes)",
+    "La grasa recortada del sirloin",
+    "2 cebollas en pluma",
+    "1 cda de mantequilla y 1 de aceite",
+    "1 cdta de miel",
+    "500 ml de caldo de carne bajo en sal",
+    "1 cda de Worcestershire",
+    "1 ramita de tomillo",
+    "1 cda de maicena disuelta en 2 cdas de agua fría",
+    "Sal y pimienta"
+   ],
+   "pasos": [
+    {
+     "titulo": "Cortar las papas",
+     "texto": "En trozos grandes y parejos, del tamaño de un huevo chico."
+    },
+    {
+     "titulo": "Hervir",
+     "texto": "Ponlas en agua fría con sal. Desde que hierva, cuenta 8 minutos: los bordes blandos y el centro todavía firme.",
+     "min": 8
+    },
+    {
+     "titulo": "Remecer",
+     "texto": "Escúrrelas y deja que suelten vapor 2 minutos. Tapa la olla y sacúdelas para que los bordes queden rugosos: eso es lo que después se pone crujiente."
+    },
+    {
+     "titulo": "Enfriar",
+     "texto": "En una bandeja, en una sola capa y destapadas, a la nevera hasta mañana. Se secan por fuera y quedan más crujientes."
+    },
+    {
+     "titulo": "Derretir la grasa",
+     "texto": "La grasa del sirloin en trozos, en una sartén a fuego bajo hasta que suelte su grasa. Cuélala a un pocillo y a la nevera.",
+     "min": 15
+    },
+    {
+     "titulo": "Cebolla del gravy",
+     "texto": "Las cebollas con la mantequilla y el aceite a fuego medio-bajo, revolviendo de vez en cuando, hasta que estén doradas y dulces. La miel al final.",
+     "min": 25
+    },
+    {
+     "titulo": "Gravy",
+     "texto": "Agrega el caldo, la Worcestershire y el tomillo, y deja hervir suave. Espesa con la maicena disuelta y deja hervir 1 minuto más. Pimienta. Licúalo o déjalo con trozos, y a la nevera.",
+     "min": 10
+    }
+   ],
+   "tiempo": "50 min"
+  },
+  {
+   "id": "s52-nochebuena",
+   "dia": "Jue",
+   "fecha": "2026-12-24",
+   "nombre": "Nochebuena: Wellington, papas y zanahorias",
+   "porciones": 3,
+   "ingredientes": [
+    "El Wellington armado (en la nevera)",
+    "1 huevo batido con una pizca de sal",
+    "Sal en escamas",
+    "Las papas precocidas y 3–4 cdas de la grasa del sirloin",
+    "½ butternut en cubos de 3 cm",
+    "4 zanahorias en bastones",
+    "1 nuez de mantequilla, 1 cda de miel y ½ cdta de comino",
+    "El gravy",
+    "Recortes de hojaldre y un poco de cheddar rallado (opcional)",
+    "Termómetro de sonda"
+   ],
+   "pasos": [
+    {
+     "titulo": "Precalentar",
+     "texto": "Horno a 200 °C. Mete la sartén de hierro con la grasa en la rejilla de arriba y una bandeja plana vacía en la del medio, para que la base del Wellington no quede cruda.",
+     "min": 15
+    },
+    {
+     "titulo": "Papas al horno",
+     "texto": "Con cuidado, las papas a la grasa caliente: tienen que chisporrotear. Dales vuelta para cubrirlas y al horno.",
+     "min": 20
+    },
+    {
+     "titulo": "Wellington al horno",
+     "texto": "Saca el Wellington de la nevera y pincélalo dos veces con huevo. Marca líneas con el dorso del cuchillo, sin cortar la masa, y espolvorea sal en escamas. Pásalo con su papel a la bandeja caliente. Da vuelta las papas y agrega el butternut a su sartén (o a una fuente chica), con sal.",
+     "min": 20
+    },
+    {
+     "titulo": "Bajar y medir",
+     "texto": "Si la masa ya está dorada, baja a 180 °C; si se dora demasiado rápido, cúbrela con papel aluminio. Mide por un costado, al centro: sácalo a 48–50 °C si lo quieren jugoso o a 55 °C si lo quieren a punto. Suele tardar 15–25 min más.",
+     "min": 15
+    },
+    {
+     "titulo": "Zanahorias glaseadas",
+     "texto": "Mientras tanto, en la cocina: las zanahorias en una sartén con un dedo de agua, la mantequilla, la miel, el comino y sal. Tapadas 6 minutos y después destapadas, hasta que el agua se evapore y brillen.",
+     "min": 12
     },
     {
      "titulo": "Reposar",
-     "texto": "El pollo tapado antes de trozarlo.",
+     "texto": "Saca el Wellington a una rejilla, sin taparlo para que la masa no se ablande. Sube el horno a 220 °C para que las papas terminen crujientes. Si guardaste recortes de masa, con un poco de queso encima, 8–10 min al horno: palitos para el niño.",
      "min": 10
     },
     {
-     "titulo": "Guardar",
-     "texto": "Separa el pollo que sobre para la sopa. La carcasa y los huesos van al caldo."
-    }
-   ],
-   "tiempo": "1 h 40 min"
-  },
-  {
-   "id": "caldo-sopa",
-   "dia": "Dom",
-   "fecha": "2026-12-13",
-   "nombre": "Caldo y sopa de noodles",
-   "porciones": 3,
-   "ingredientes": [
-    "Carcasa y huesos del pollo",
-    "1 zanahoria y restos de cebolla",
-    "1 hoja de laurel",
-    "2 L de agua",
-    "150 g de dry noodles",
-    "El pollo que sobró, desmenuzado",
-    "2 puñados de espinaca",
-    "1 cda de soja baja en sal y limón"
-   ],
-   "pasos": [
-    {
-     "titulo": "Caldo",
-     "texto": "Después del almuerzo: carcasa, zanahoria, cebolla, laurel y agua en la slow cooker, en HIGH.",
-     "min": 240
-    },
-    {
-     "titulo": "Colar",
-     "texto": "Cuela y vuelve a calentar en una olla. Prueba de sal."
-    },
-    {
-     "titulo": "Sopa",
-     "texto": "Agrega los noodles y, cuando estén casi listos, el pollo y la espinaca.",
+     "titulo": "Gravy",
+     "texto": "Calienta el gravy hasta que hierva y agrégale los jugos que suelte la carne en la tabla.",
      "min": 5
     },
     {
-     "titulo": "Servir",
-     "texto": "Un poco de soja y limón. Al niño, los noodles más cortos. El caldo que sobre se congela."
+     "titulo": "Cortar y servir",
+     "texto": "Con cuchillo de sierra, tajadas de 2 cm. Al niño, el extremo de la estrella, sin mostaza y más cocido, en trocitos. Con la rúcula al lado."
     }
    ],
-   "tiempo": "4 h + 15 min"
+   "tiempo": "1 h 30 min"
+  },
+  {
+   "id": "s52-rucula",
+   "dia": "Jue",
+   "fecha": "2026-12-24",
+   "nombre": "Rúcula con pera y parmesano",
+   "porciones": 3,
+   "ingredientes": [
+    "1 bolsa de rúcula",
+    "1 pera en láminas finas",
+    "Grana padano o parmesano en lascas",
+    "Jugo de ½ limón y 2 cdas de aceite de oliva",
+    "Sal y pimienta"
+   ],
+   "pasos": [
+    {
+     "titulo": "Aliño",
+     "texto": "Bate el limón con el aceite, sal y pimienta."
+    },
+    {
+     "titulo": "Armar",
+     "texto": "Justo antes de servir: rúcula, pera, el aliño y las lascas de queso sacadas con el pelador."
+    },
+    {
+     "titulo": "El niño",
+     "texto": "Pera y queso, con poca rúcula."
+    }
+   ],
+   "tiempo": "5 min"
+  },
+  {
+   "id": "s52-bubble",
+   "dia": "Vie",
+   "fecha": "2026-12-25",
+   "nombre": "Bubble & squeak con bife",
+   "porciones": 3,
+   "ingredientes": [
+    "La punta del sirloin, en 2–3 bifes de 2 cm",
+    "Las papas y el butternut que sobraron de Nochebuena",
+    "Un puñado de repollo morado o de las zanahorias que queden",
+    "½ cebolla picada",
+    "3 huevos",
+    "Mantequilla y aceite",
+    "El gravy que sobró y mostaza Dijon",
+    "Sal y pimienta"
+   ],
+   "pasos": [
+    {
+     "titulo": "Temperar",
+     "texto": "Saca los bifes de la nevera, sécalos y ponles sal.",
+     "min": 20
+    },
+    {
+     "titulo": "Mezcla",
+     "texto": "Aplasta con un tenedor las papas y las verduras que sobraron, junto con el repollo picado fino. Sal y pimienta."
+    },
+    {
+     "titulo": "Dorar",
+     "texto": "Sartén de hierro con aceite y mantequilla: sofríe la cebolla 2 minutos, agrega la mezcla y aplánala como una tortilla gruesa. A fuego medio y sin mover, hasta que haga costra.",
+     "min": 8
+    },
+    {
+     "titulo": "Dar vuelta",
+     "texto": "Dale vuelta por partes y dora el otro lado. Pásala a una fuente en el horno tibio.",
+     "min": 5
+    },
+    {
+     "titulo": "Si sobró Wellington",
+     "texto": "Recaliéntalo en el horno a 180 °C. En el microondas, la masa se ablanda.",
+     "min": 12
+    },
+    {
+     "titulo": "Bifes",
+     "texto": "En la sartén limpia y muy caliente, 2–3 min por lado para que queden jugosos. Déjalos reposar 5 minutos y córtalos en tiras, contra la fibra. Al niño, las tiras más cocidas, en trocitos.",
+     "min": 6
+    },
+    {
+     "titulo": "Huevos y gravy",
+     "texto": "Fríe los huevos; el del niño, con la yema firme. Calienta el gravy hasta que hierva y sirve todo junto, con mostaza para los adultos."
+    }
+   ],
+   "tiempo": "35 min"
+  },
+  {
+   "id": "s52-ragu-pasta",
+   "dia": "Sáb",
+   "fecha": "2026-12-26",
+   "nombre": "Pasta con ragú de lentejas",
+   "porciones": 3,
+   "ingredientes": [
+    "1 táper de ragú (a la nevera desde el viernes en la noche)",
+    "250 g de pasta",
+    "Grana padano rallado",
+    "Sal"
+   ],
+   "pasos": [
+    {
+     "titulo": "Viernes noche",
+     "texto": "Pasa un táper de ragú del congelador a la nevera."
+    },
+    {
+     "titulo": "Pasta",
+     "texto": "Cuécela en agua con sal y guarda media taza del agua de cocción.",
+     "min": 10
+    },
+    {
+     "titulo": "Ragú",
+     "texto": "Mientras tanto, calienta el ragú hasta que hierva, con un chorrito de agua si está muy espeso.",
+     "min": 8
+    },
+    {
+     "titulo": "Juntar",
+     "texto": "Mezcla la pasta con el ragú y un poco del agua de cocción. Queso encima. Al niño, la pasta más corta."
+    },
+    {
+     "titulo": "Para mañana",
+     "texto": "Esta noche, el segundo táper de ragú pasa del congelador a la nevera."
+    }
+   ],
+   "tiempo": "20 min"
+  },
+  {
+   "id": "s52-tortilla",
+   "dia": "Sáb",
+   "fecha": "2026-12-26",
+   "nombre": "Tortilla de papas",
+   "porciones": 3,
+   "ingredientes": [
+    "600 g de papas en láminas finas",
+    "1 cebolla grande en pluma",
+    "6 huevos",
+    "150 ml de aceite de oliva (casi todo se recupera)",
+    "Sal"
+   ],
+   "pasos": [
+    {
+     "titulo": "Confitar",
+     "texto": "Las papas y la cebolla con sal en el aceite, a fuego medio-bajo y tapadas, revolviendo de vez en cuando. Tienen que quedar blandas, no doradas.",
+     "min": 20
+    },
+    {
+     "titulo": "Escurrir",
+     "texto": "Escúrrelas en un colador sobre un bowl y guarda el aceite para cocinar otro día."
+    },
+    {
+     "titulo": "Mezclar",
+     "texto": "Bate los huevos con sal, agrega las papas tibias y deja reposar para que se impregnen.",
+     "min": 5
+    },
+    {
+     "titulo": "Primer lado",
+     "texto": "Sartén antiadherente de unos 24 cm (o la de hierro, bien curada) con 1 cda del aceite, a fuego medio-bajo. Vierte la mezcla y deja cuajar, despegando los bordes.",
+     "min": 6
+    },
+    {
+     "titulo": "Dar vuelta",
+     "texto": "Con un plato más grande que la sartén encima, dale vuelta de un golpe y deslízala de nuevo a la sartén. Cocina el otro lado.",
+     "min": 5
+    },
+    {
+     "titulo": "Punto",
+     "texto": "Tiene que quedar bien cuajada al centro, porque así la come el niño: si dudas, 3–4 minutos más por lado a fuego bajo. Va con la ensalada de betarraga."
+    }
+   ],
+   "tiempo": "45 min"
+  },
+  {
+   "id": "s52-betarraga",
+   "dia": "Sáb",
+   "fecha": "2026-12-26",
+   "nombre": "Betarraga con naranja y nueces",
+   "porciones": 3,
+   "ingredientes": [
+    "1 paquete de betarraga cocida, en gajos",
+    "2 naranjas",
+    "1 puñado de nueces",
+    "Vinagreta: 1 cdta de mostaza Dijon, 1 cda de jugo de naranja o limón, 3 cdas de aceite de oliva, sal y pimienta",
+    "Hojas de menta o cebollín"
+   ],
+   "pasos": [
+    {
+     "titulo": "Tostar las nueces",
+     "texto": "En una sartén seca a fuego medio, moviéndolas. Después pícalas.",
+     "min": 3
+    },
+    {
+     "titulo": "Naranjas",
+     "texto": "Pélalas a vivo, sin la piel blanca, y saca los gajos sobre un bowl para aprovechar el jugo en la vinagreta."
+    },
+    {
+     "titulo": "Vinagreta",
+     "texto": "Bate la mostaza con el jugo, el aceite, sal y pimienta."
+    },
+    {
+     "titulo": "Armar",
+     "texto": "Betarraga, naranja, vinagreta, nueces y menta. Al niño, sin nueces o con nueces molidas: enteras son un riesgo de atragantamiento antes de los 5 años."
+    }
+   ],
+   "tiempo": "15 min"
+  },
+  {
+   "id": "s52-gratinado",
+   "dia": "Dom",
+   "fecha": "2026-12-27",
+   "nombre": "Ragú gratinado",
+   "porciones": 3,
+   "ingredientes": [
+    "El segundo táper de ragú (a la nevera desde el sábado en la noche)",
+    "200–250 g de pasta",
+    "2 puñados de cheddar rallado",
+    "La espinaca que quede (opcional)"
+   ],
+   "pasos": [
+    {
+     "titulo": "Pasta",
+     "texto": "Cuécela 2 minutos menos de lo que dice el paquete y escúrrela.",
+     "min": 8
+    },
+    {
+     "titulo": "Ragú",
+     "texto": "Calienta el ragú con la espinaca hasta que hierva y la espinaca se marchite.",
+     "min": 6
+    },
+    {
+     "titulo": "Armar",
+     "texto": "Mezcla la pasta con el ragú en una fuente y cubre con el queso."
+    },
+    {
+     "titulo": "Gratinar",
+     "texto": "Al horno a 180 °C hasta que el queso esté dorado y burbujee.",
+     "min": 15
+    }
+   ],
+   "tiempo": "35 min"
+  },
+  {
+   "id": "s52-hummus",
+   "dia": "Dom",
+   "fecha": "2026-12-27",
+   "nombre": "Hummus de lentejas rojas con tostadas",
+   "porciones": 3,
+   "ingredientes": [
+    "150 g de lentejas rojas, lavadas",
+    "450 ml de agua",
+    "3 cdas de tahini",
+    "Jugo de ½ limón",
+    "½ diente de ajo",
+    "½ cdta de comino",
+    "3 cdas de aceite de oliva, y más para servir",
+    "Pimentón dulce y sal",
+    "El pan congelado del miércoles",
+    "Bastones de zanahoria, pepino y repollo"
+   ],
+   "pasos": [
+    {
+     "titulo": "Cocer",
+     "texto": "Las lentejas con el agua en una olla. Cuando hierva, fuego suave hasta que se deshagan y absorban casi todo el líquido. Escurre si sobra agua y deja entibiar.",
+     "min": 15
+    },
+    {
+     "titulo": "Procesar",
+     "texto": "Con mixer de mano o licuadora: lentejas, tahini, limón, ajo, comino, aceite y sal. Agrega agua fría de a cucharada hasta que quede cremoso."
+    },
+    {
+     "titulo": "Tostar",
+     "texto": "El pan en rebanadas, en la sartén de hierro seca o en la tostadora."
+    },
+    {
+     "titulo": "Servir",
+     "texto": "El hummus con un hilo de aceite y pimentón, las tostadas y las verduras en bastones. Lo que sobre dura 4 días en la nevera."
+    }
+   ],
+   "tiempo": "30 min"
   }
  ]
 }

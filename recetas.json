@@ -278,51 +278,6 @@
    "tiempo": "35 min"
   },
   {
-   "id": "s52-sopa",
-   "dia": "Mié",
-   "fecha": "2026-12-23",
-   "nombre": "Sopa turca de lentejas rojas (batch)",
-   "porciones": 6,
-   "ingredientes": [
-    "300 g de lentejas rojas, lavadas",
-    "1 cebolla picada",
-    "2 zanahorias picadas",
-    "1 papa chica en cubos",
-    "2 dientes de ajo",
-    "1½ cdta de comino y 1 de pimentón dulce",
-    "1,6 L de caldo de verduras bajo en sal",
-    "2 cdas de aceite de oliva",
-    "Para servir: limón, menta, 30 g de mantequilla y 1 cdta de pimentón dulce",
-    "Solo adultos: chili flakes",
-    "Sal y pimienta"
-   ],
-   "pasos": [
-    {
-     "titulo": "Sofrito",
-     "texto": "En el dutch oven, el aceite con la cebolla y la zanahoria hasta que estén blandas. El último minuto, el ajo, el comino y el pimentón.",
-     "min": 8
-    },
-    {
-     "titulo": "Hervir",
-     "texto": "Agrega las lentejas, la papa y el caldo. Cuando hierva, baja a fuego suave y deja semitapado hasta que todo esté deshecho.",
-     "min": 25
-    },
-    {
-     "titulo": "Licuar",
-     "texto": "Con mixer de mano, o en la licuadora por tandas y con cuidado con el vapor, hasta que quede cremosa. Si está espesa, agua caliente. Sal y pimienta."
-    },
-    {
-     "titulo": "Guardar",
-     "texto": "Enfría en táperes y a la nevera: 3 porciones para el almuerzo del jueves y 3 para la cena del viernes."
-    },
-    {
-     "titulo": "Servir",
-     "texto": "Recalienta hasta que hierva. Derrite la mantequilla con el pimentón y pon un chorrito en cada plato; chili flakes solo a los adultos. Menta y limón exprimido al momento."
-    }
-   ],
-   "tiempo": "10 min + 35 min"
-  },
-  {
    "id": "s52-shakshuka",
    "dia": "Mié",
    "fecha": "2026-12-23",
@@ -364,8 +319,8 @@
   },
   {
    "id": "s52-wellington-armar",
-   "dia": "Mié",
-   "fecha": "2026-12-23",
+   "dia": "Jue",
+   "fecha": "2026-12-24",
    "nombre": "Beef Wellington: armar",
    "porciones": 3,
    "ingredientes": [
@@ -377,13 +332,12 @@
     "1 nuez de mantequilla y aceite",
     "6–8 lonjas de jamón serrano o Parma",
     "1 cda de mostaza Dijon",
-    "1 rollo de hojaldre ready-rolled, frío",
     "Sal, pimienta negra y papel film"
    ],
    "pasos": [
     {
      "titulo": "Recortar",
-     "texto": "Saca la carne del envase (y de la malla, si trae) y sécala con papel. Quítale casi toda la capa de grasa y guárdala para las papas. Corta el centro más parejo, de 700–800 g. La punta que sobra va a la nevera, bien envuelta, para los bifes del viernes."
+     "texto": "Saca la carne del envase (y de la malla, si trae) y sécala con papel. Quítale casi toda la capa de grasa y guárdala para las papas. Corta el centro más parejo, de 700–800 g. La punta que sobra, bien envuelta, al congelador."
     },
     {
      "titulo": "Sellar",
@@ -401,28 +355,23 @@
     },
     {
      "titulo": "Envolver en jamón",
-     "texto": "Sobre un trozo grande de film, las lonjas de jamón superpuestas formando un rectángulo. Encima, una capa pareja de duxelles fría. Pon la carne en un borde, enrolla apretado con el film y cierra las puntas como un caramelo. A la nevera para que tome forma.",
-     "min": 30
-    },
-    {
-     "titulo": "Hojaldre",
-     "texto": "Desenrolla el hojaldre frío sobre su papel. Quítale el film a la carne, ponla en un borde y enrolla. La unión queda abajo y en una sola capa doble; recorta lo que sobre. Sella las puntas apretándolas y doblándolas hacia abajo. Con un recorte, haz una estrella sobre el extremo del niño."
+     "texto": "Sobre un trozo grande de film, las lonjas de jamón superpuestas formando un rectángulo. Encima, una capa pareja de duxelles fría. Pon la carne en un borde, enrolla apretado con el film y cierra las puntas como un caramelo."
     },
     {
      "titulo": "Nevera hasta mañana",
-     "texto": "En una bandeja, sobre su papel, a la nevera hasta la hora de hornear (máximo 24 h). Guarda los recortes de masa envueltos para el jueves."
+     "texto": "Deja la carne envuelta en jamón y film en la nevera hasta mañana: así toma forma y la masa no pasa la noche absorbiendo humedad. El hojaldre se pone mañana, 1 h 45 min antes de comer (receta de Navidad)."
     }
    ],
    "tiempo": "1 h + noche en la nevera"
   },
   {
    "id": "s52-adelantar",
-   "dia": "Mié",
-   "fecha": "2026-12-23",
+   "dia": "Jue",
+   "fecha": "2026-12-24",
    "nombre": "Papas, gravy y grasa: adelantar",
    "porciones": 3,
    "ingredientes": [
-    "1,3 kg de papas Rooster, peladas (para Nochebuena y el viernes)",
+    "1,3 kg de papas Rooster, peladas (para el almuerzo de Navidad y el sábado)",
     "La grasa recortada del sirloin",
     "2 cebollas en pluma",
     "1 cda de mantequilla y 1 de aceite",
@@ -436,7 +385,7 @@
    "pasos": [
     {
      "titulo": "Cortar las papas",
-     "texto": "En trozos grandes y parejos, del tamaño de un huevo chico."
+     "texto": "Si no lo hiciste el miércoles, hazlo esta noche. Corta las papas en trozos grandes y parejos, del tamaño de un huevo chico."
     },
     {
      "titulo": "Hervir",
@@ -470,13 +419,59 @@
    "tiempo": "50 min"
   },
   {
-   "id": "s52-nochebuena",
+   "id": "s52-sopa",
    "dia": "Jue",
    "fecha": "2026-12-24",
-   "nombre": "Nochebuena: Wellington, papas y zanahorias",
+   "nombre": "Sopa turca de lentejas rojas (batch)",
+   "porciones": 6,
+   "ingredientes": [
+    "300 g de lentejas rojas, lavadas",
+    "1 cebolla picada",
+    "2 zanahorias picadas",
+    "1 papa chica en cubos (o 250–300 g de butternut congelado)",
+    "2 dientes de ajo",
+    "1½ cdta de comino y 1 de pimentón dulce",
+    "1,6 L de caldo de verduras bajo en sal",
+    "2 cdas de aceite de oliva",
+    "Para servir: limón, menta, 30 g de mantequilla y 1 cdta de pimentón dulce",
+    "Solo adultos: chili flakes",
+    "Sal y pimienta"
+   ],
+   "pasos": [
+    {
+     "titulo": "Sofrito",
+     "texto": "En el dutch oven, el aceite con la cebolla y la zanahoria hasta que estén blandas. El último minuto, el ajo, el comino y el pimentón.",
+     "min": 8
+    },
+    {
+     "titulo": "Hervir",
+     "texto": "Agrega las lentejas, la papa y el caldo. Cuando hierva, baja a fuego suave y deja semitapado hasta que todo esté deshecho. Si usas butternut congelado, échalo directo del congelador y usa 1,5 L de caldo.",
+     "min": 25
+    },
+    {
+     "titulo": "Licuar",
+     "texto": "Con mixer de mano, o en la licuadora por tandas y con cuidado con el vapor, hasta que quede cremosa. Si está espesa, agua caliente. Sal y pimienta."
+    },
+    {
+     "titulo": "Guardar",
+     "texto": "Enfría en táperes y a la nevera: 3 porciones para esta noche y 3 para la cena del viernes."
+    },
+    {
+     "titulo": "Servir",
+     "texto": "Recalienta hasta que hierva. Derrite la mantequilla con el pimentón y pon un chorrito en cada plato; chili flakes solo a los adultos. Menta y limón exprimido al momento."
+    }
+   ],
+   "tiempo": "10 min + 35 min"
+  },
+  {
+   "id": "s52-navidad",
+   "dia": "Vie",
+   "fecha": "2026-12-25",
+   "nombre": "Navidad: Wellington, papas y zanahorias",
    "porciones": 3,
    "ingredientes": [
-    "El Wellington armado (en la nevera)",
+    "El Wellington envuelto en jamón (en la nevera)",
+    "1 rollo de hojaldre ready-rolled, frío",
     "1 huevo batido con una pizca de sal",
     "Sal en escamas",
     "Las papas precocidas y 3–4 cdas de la grasa del sirloin",
@@ -485,12 +480,17 @@
     "1 nuez de mantequilla, 1 cda de miel y ½ cdta de comino",
     "El gravy",
     "Recortes de hojaldre y un poco de cheddar rallado (opcional)",
-    "Termómetro de sonda"
+    "Termómetro de aguja (probado en agua con hielo)"
    ],
    "pasos": [
     {
+     "titulo": "Hojaldre",
+     "texto": "1 h 45 min antes de comer. Desenrolla el hojaldre frío sobre su papel. Quítale el film a la carne, ponla en un borde y enrolla, con la unión abajo y en una sola capa doble; recorta lo que sobre. Sella las puntas apretándolas y doblándolas hacia abajo. Con un recorte, haz una estrella sobre el extremo del niño. A la nevera mientras se calienta el horno.",
+     "min": 30
+    },
+    {
      "titulo": "Precalentar",
-     "texto": "Horno a 200 °C. Mete la sartén de hierro con la grasa en la rejilla de arriba y una bandeja plana vacía en la del medio, para que la base del Wellington no quede cruda.",
+     "texto": "Mientras la masa se enfría: horno a 200 °C. Mete la sartén de hierro con la grasa en la rejilla de arriba y una bandeja plana vacía en la del medio, para que la base del Wellington no quede cruda.",
      "min": 15
     },
     {
@@ -504,9 +504,14 @@
      "min": 20
     },
     {
-     "titulo": "Bajar y medir",
-     "texto": "Si la masa ya está dorada, baja a 180 °C; si se dora demasiado rápido, cúbrela con papel aluminio. Mide por un costado, al centro: sácalo a 48–50 °C si lo quieren jugoso o a 55 °C si lo quieren a punto. Suele tardar 15–25 min más.",
+     "titulo": "Bajar el horno",
+     "texto": "Si la masa ya está dorada, baja a 180 °C; si se dora demasiado rápido, cúbrela con papel aluminio.",
      "min": 15
+    },
+    {
+     "titulo": "Medir",
+     "texto": "Saca la bandeja, mete el termómetro por el extremo de los adultos, al menos 5 cm hacia el centro, y espera 15–20 segundos a que la aguja se quede quieta. Sácalo a 48 °C si lo quieren jugoso o a 53 °C si lo quieren a punto. Si le falta, devuélvelo al horno 5 minutos y vuelve a medir. No dejes el termómetro dentro del horno.",
+     "min": 5
     },
     {
      "titulo": "Zanahorias glaseadas",
@@ -528,12 +533,12 @@
      "texto": "Con cuchillo de sierra, tajadas de 2 cm. Al niño, el extremo de la estrella, sin mostaza y más cocido, en trocitos. Con la rúcula al lado."
     }
    ],
-   "tiempo": "1 h 30 min"
+   "tiempo": "2 h 15 min"
   },
   {
    "id": "s52-rucula",
-   "dia": "Jue",
-   "fecha": "2026-12-24",
+   "dia": "Vie",
+   "fecha": "2026-12-25",
    "nombre": "Rúcula con pera y parmesano",
    "porciones": 3,
    "ingredientes": [
@@ -561,26 +566,21 @@
   },
   {
    "id": "s52-bubble",
-   "dia": "Vie",
-   "fecha": "2026-12-25",
-   "nombre": "Bubble & squeak con bife",
+   "dia": "Sáb",
+   "fecha": "2026-12-26",
+   "nombre": "Bubble & squeak con huevo",
    "porciones": 3,
    "ingredientes": [
-    "La punta del sirloin, en 2–3 bifes de 2 cm",
-    "Las papas y el butternut que sobraron de Nochebuena",
-    "Un puñado de repollo morado o de las zanahorias que queden",
+    "Las papas, el butternut y las zanahorias que sobraron del almuerzo de Navidad",
+    "Lo que sobre del Wellington",
+    "Un puñado de repollo morado",
     "½ cebolla picada",
-    "3 huevos",
+    "4 huevos",
     "Mantequilla y aceite",
     "El gravy que sobró y mostaza Dijon",
     "Sal y pimienta"
    ],
    "pasos": [
-    {
-     "titulo": "Temperar",
-     "texto": "Saca los bifes de la nevera, sécalos y ponles sal.",
-     "min": 20
-    },
     {
      "titulo": "Mezcla",
      "texto": "Aplasta con un tenedor las papas y las verduras que sobraron, junto con el repollo picado fino. Sal y pimienta."
@@ -601,16 +601,11 @@
      "min": 12
     },
     {
-     "titulo": "Bifes",
-     "texto": "En la sartén limpia y muy caliente, 2–3 min por lado para que queden jugosos. Déjalos reposar 5 minutos y córtalos en tiras, contra la fibra. Al niño, las tiras más cocidas, en trocitos.",
-     "min": 6
-    },
-    {
      "titulo": "Huevos y gravy",
      "texto": "Fríe los huevos; el del niño, con la yema firme. Calienta el gravy hasta que hierva y sirve todo junto, con mostaza para los adultos."
     }
    ],
-   "tiempo": "35 min"
+   "tiempo": "25 min"
   },
   {
    "id": "s52-ragu-pasta",
@@ -644,16 +639,16 @@
      "texto": "Mezcla la pasta con el ragú y un poco del agua de cocción. Queso encima. Al niño, la pasta más corta."
     },
     {
-     "titulo": "Para mañana",
-     "texto": "Esta noche, el segundo táper de ragú pasa del congelador a la nevera."
+     "titulo": "El otro táper",
+     "texto": "El segundo táper de ragú se queda en el congelador para la próxima semana."
     }
    ],
    "tiempo": "20 min"
   },
   {
    "id": "s52-tortilla",
-   "dia": "Sáb",
-   "fecha": "2026-12-26",
+   "dia": "Dom",
+   "fecha": "2026-12-27",
    "nombre": "Tortilla de papas",
    "porciones": 3,
    "ingredientes": [
@@ -697,8 +692,8 @@
   },
   {
    "id": "s52-betarraga",
-   "dia": "Sáb",
-   "fecha": "2026-12-26",
+   "dia": "Dom",
+   "fecha": "2026-12-27",
    "nombre": "Betarraga con naranja y nueces",
    "porciones": 3,
    "ingredientes": [
@@ -728,41 +723,6 @@
     }
    ],
    "tiempo": "15 min"
-  },
-  {
-   "id": "s52-gratinado",
-   "dia": "Dom",
-   "fecha": "2026-12-27",
-   "nombre": "Ragú gratinado",
-   "porciones": 3,
-   "ingredientes": [
-    "El segundo táper de ragú (a la nevera desde el sábado en la noche)",
-    "200–250 g de pasta",
-    "2 puñados de cheddar rallado",
-    "La espinaca que quede (opcional)"
-   ],
-   "pasos": [
-    {
-     "titulo": "Pasta",
-     "texto": "Cuécela 2 minutos menos de lo que dice el paquete y escúrrela.",
-     "min": 8
-    },
-    {
-     "titulo": "Ragú",
-     "texto": "Calienta el ragú con la espinaca hasta que hierva y la espinaca se marchite.",
-     "min": 6
-    },
-    {
-     "titulo": "Armar",
-     "texto": "Mezcla la pasta con el ragú en una fuente y cubre con el queso."
-    },
-    {
-     "titulo": "Gratinar",
-     "texto": "Al horno a 180 °C hasta que el queso esté dorado y burbujee.",
-     "min": 15
-    }
-   ],
-   "tiempo": "35 min"
   },
   {
    "id": "s52-hummus",

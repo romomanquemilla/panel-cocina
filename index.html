@@ -372,6 +372,9 @@ const paintT=()=>{
 };
 renderT();setInterval(loopT,250);
 
+/* Auto-actualización: si hay una versión nueva publicada y no hay temporizadores en marcha, recarga sola */
+const VERSION='2.6.1';
+setInterval(()=>{if(DEMO)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==VERSION&&!T.some(t=>t.run||t.done))location.replace(location.pathname+'?v='+encodeURIComponent(v))}).catch(()=>{})},10*6e4);
 /* Reloj, modo noche y vuelta a Inicio */
 let wakeUntil=0,toneSet=false;
 /* Tono de fondo según la hora: cálido por la mañana, más profundo al atardecer */

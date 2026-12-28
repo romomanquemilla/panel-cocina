@@ -8,6 +8,7 @@ Las recetas semanales (`recetas.json`) no cuentan como versión del panel: cambi
 
 | Versión | Fecha | Commit | Qué cambió |
 | --- | --- | --- | --- |
+| v2.6 | 2026-12-28 | `0e96eab` | Del 26 de diciembre al 6 de enero, fuegos artificiales pequeños junto al reloj en lugar de la guirnalda, y cuenta atrás para Año Nuevo (Nochevieja, "¡Feliz Año Nuevo!" y "¡Feliz 2027!" hasta el 6 de enero). La guirnalda queda del 1 al 25 de diciembre. |
 | v2.5 | 2026-12-13 | `ec9b2fd` | Las animaciones del tiempo y las luces navideñas vuelven a verse en la tablet: el ajuste de Android que quita animaciones las estaba apagando. Fechas y horas más robustas en navegadores antiguos. Temporizador de Inicio más minimalista: una fila de +1, +5, +10 y botones de icono. |
 | v2.4 | 2026-12-06 | `a825841` | Anillo de progreso en el temporizador de Inicio. Bombillas navideñas con casquillo y halo que se encienden y apagan. Arreglo: el modo cocina ya no se carga encogido. El modo cocina abre solo la receta del día. |
 | v2.3.1 | 2026-12-05 | `39797f1` | El botón Compras ya no intenta abrir una ventana nueva, que Fully gratis bloquea. |

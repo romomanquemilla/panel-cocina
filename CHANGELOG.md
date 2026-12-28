@@ -8,6 +8,7 @@ Las recetas semanales (`recetas.json`) no cuentan como versión del panel: cambi
 
 | Versión | Fecha | Commit | Qué cambió |
 | --- | --- | --- | --- |
+| v2.6.1 | 2026-12-28 | `a090c06` | El panel se actualiza solo: cada 10 minutos revisa `version.txt` y, si hay una versión nueva y no hay temporizadores en marcha, se recarga sin usar la copia guardada de la tablet. |
 | v2.6 | 2026-12-28 | `0e96eab` | Del 26 de diciembre al 6 de enero, fuegos artificiales pequeños junto al reloj en lugar de la guirnalda, y cuenta atrás para Año Nuevo (Nochevieja, "¡Feliz Año Nuevo!" y "¡Feliz 2027!" hasta el 6 de enero). La guirnalda queda del 1 al 25 de diciembre. |
 | v2.5 | 2026-12-13 | `ec9b2fd` | Las animaciones del tiempo y las luces navideñas vuelven a verse en la tablet: el ajuste de Android que quita animaciones las estaba apagando. Fechas y horas más robustas en navegadores antiguos. Temporizador de Inicio más minimalista: una fila de +1, +5, +10 y botones de icono. |
 | v2.4 | 2026-12-06 | `a825841` | Anillo de progreso en el temporizador de Inicio. Bombillas navideñas con casquillo y halo que se encienden y apagan. Arreglo: el modo cocina ya no se carga encogido. El modo cocina abre solo la receta del día. |
@@ -35,6 +36,10 @@ Estas piezas no viven en este repositorio y no cambian al volver a una versión 
 - **App de Spotify "Panel cocina":** su Redirect URI es `https://romomanquemilla.github.io/panel-cocina/`.
 - **Tablet SM-T290:** apps sobrantes quitadas por ADB (la lista está en `~/samsung-quitadas.txt` en el Mac), animaciones de Android desactivadas, pantalla siempre encendida mientras carga y Proteger batería activado.
 - **Enchufe Tapo P100:** se enciende a las 7:00 y se apaga a las 22:00.
+
+## Publicar una versión nueva
+
+Al subir cambios del panel, actualiza también `version.txt` con el número de versión: así la tablet se recarga sola en unos 10 minutos.
 
 ## Volver a una versión a mano
 

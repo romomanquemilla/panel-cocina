@@ -162,7 +162,16 @@ h2 span{font:400 13px Inter,sans-serif;color:#a59d92;margin-left:8px}
 .bulb:before{content:"";position:absolute;left:1px;top:-3px;width:5px;height:4px;border-radius:1px;background:#4a4640}
 .bulb:after{content:"";position:absolute;left:50%;top:55%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle,currentColor 0%,rgba(0,0,0,0) 68%);opacity:.55;pointer-events:none}
 @keyframes tw{0%,30%{opacity:.28}40%,78%{opacity:1}88%,100%{opacity:.28}}
-.xline{font-size:14px;color:#e9b44c;margin-top:2px;display:none}.xmas .xline{display:block}
+.xline{font-size:14px;color:#e9b44c;margin-top:2px;display:none}.xmas .xline,.ny .xline{display:block}
+/* Año Nuevo: fuegos artificiales pequeños a la derecha del reloj */
+.clockcard>*:not(.fw):not(.lights){position:relative;z-index:1}
+.fw{position:absolute;top:0;bottom:0;left:46%;right:0;display:none;pointer-events:none;z-index:0}
+.ny .fw{display:block}
+.burst{position:absolute;width:0;height:0}
+.spark{position:absolute;left:-1.5px;top:-1.5px;width:3px;height:3px;border-radius:50%;background:currentColor;opacity:0;box-shadow:0 0 4px currentColor;animation:spark 4.6s ease-out infinite}
+@keyframes spark{0%,6%{opacity:0;transform:translate(0,0) scale(.4)}8%{opacity:1;transform:translate(0,0) scale(1)}30%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1)}48%{opacity:0;transform:translate(calc(var(--dx)*1.15),calc(var(--dy)*1.15 + 7px)) scale(.6)}100%{opacity:0;transform:translate(calc(var(--dx)*1.15),calc(var(--dy)*1.15 + 7px)) scale(.6)}}
+.trail{position:absolute;left:-1px;width:2px;height:10px;border-radius:1px;background:linear-gradient(currentColor,rgba(0,0,0,0));opacity:0;animation:trail 4.6s ease-out infinite}
+@keyframes trail{0%{opacity:0;transform:translateY(46px)}1%{opacity:.8}6%{opacity:.8;transform:translateY(0)}8%,100%{opacity:0;transform:translateY(0)}}
 .wx{position:relative;overflow:hidden}
 .wx>*:not(.fx){position:relative;z-index:1}
 .fx{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0}
@@ -207,7 +216,7 @@ h2 span{font:400 13px Inter,sans-serif;color:#a59d92;margin-left:8px}
 <main class="page" id="pHome">
 <div class="app" id="appHome">
   <section class="col left">
-    <div class="card clockcard" id="clockCard"><div class="lights" id="lights"></div>
+    <div class="card clockcard" id="clockCard"><div class="lights" id="lights"></div><div class="fw" id="fw"></div>
       <div class="clock" id="clock">--:--</div>
       <div class="drow"><div class="date" id="date"></div>
         <div class="bin" id="bin"><span class="dots" id="binDots"></span><span id="binTxt"></span><button id="binDone">Hecho</button></div></div>
@@ -373,6 +382,11 @@ const tone=n=>{const v=hourOf(n)+n.getMinutes()/60;let a=TONES[0],b=TONES[TONES.
   document.body.style.background='rgb('+c.join(',')+')';toneSet=true};
 {const cols=['#e8492f','#f2b33d','#2e9e44','#f3efe8'];let h='<svg width="100%" height="12" viewBox="0 0 100 12" preserveAspectRatio="none" style="position:absolute;top:0;left:0"><path d="M0 2 Q12 9 25 3 T50 3 T75 3 T100 2" fill="none" stroke="#5d5850" stroke-width="0.8"/></svg>';
  for(let i=0;i<14;i++)h+='<span class="bulb" style="left:'+(2+i*7)+'%;color:'+cols[i%4]+';animation-duration:'+(3.4+(i*0.37)%1.6).toFixed(2)+'s;animation-delay:-'+((i*1.13)%4).toFixed(2)+'s"></span>';$('lights').innerHTML=h}
+{const C=['#f2b33d','#e8492f','#5aa7f0','#f3efe8','#2e9e44'],B=[[30,38,0],[68,22,1.5],[52,62,2.9],[86,48,3.8],[16,72,2.2]];let f='';
+ B.forEach((b,k)=>{const col=C[k%C.length],dur=(4.2+k*0.35).toFixed(2),del='-'+(b[2]).toFixed(1)+'s',r=16+(k%3)*5;
+  f+='<span class="burst" style="left:'+b[0]+'%;top:'+b[1]+'%;color:'+col+'"><span class="trail" style="animation-duration:'+dur+'s;animation-delay:'+del+'"></span>';
+  for(let i=0;i<12;i++){const a=i/12*2*Math.PI+k*0.3;const rr=r*(i%2?1:0.68);f+='<span class="spark" style="--dx:'+(Math.cos(a)*rr).toFixed(1)+'px;--dy:'+(Math.sin(a)*rr).toFixed(1)+'px;animation-duration:'+dur+'s;animation-delay:'+del+'"></span>'}
+  f+='</span>'});$('fw').innerHTML=f}
 const busy=()=>T.some(t=>t.run||t.done);
 const tick=()=>{
   const n=new Date(),hm=fmtT(n);
@@ -386,10 +400,13 @@ const tick=()=>{
   const nightOn=isNight&&Date.now()>wakeUntil&&!busy()&&page===0;
   $('night').classList.toggle('on',nightOn);
   document.body.classList.toggle('paused',nightOn||document.hidden);
-  const dk=dayKey(n),md=dk.slice(5),xm=md>='12-01'||md<='01-06';
-  $('clockCard').classList.toggle('xmas',xm);$('nLights').classList.toggle('on',xm);
-  if(xm){const y=+dk.slice(0,4),dd=Math.round((Date.UTC(y,11,25)-Date.UTC(y,+md.slice(0,2)-1,+md.slice(3)))/864e5);
-    $('xline').textContent=md==='12-25'?'¡Feliz Navidad!':md==='12-31'?'¡Feliz fin de año!':md==='01-01'?'¡Feliz Año Nuevo!':dd===1?'Mañana es Navidad':dd>1?'Faltan '+dd+' días para Navidad':''}
+  const dk=dayKey(n),md=dk.slice(5),y=+dk.slice(0,4),mo=+md.slice(0,2),da=+md.slice(3);
+  const xm=md>='12-01'&&md<='12-25',ny=md>='12-26'||md<='01-06';
+  $('clockCard').classList.toggle('xmas',xm);$('clockCard').classList.toggle('ny',ny);$('nLights').classList.toggle('on',xm);
+  if(xm){const dd=Math.round((Date.UTC(y,11,25)-Date.UTC(y,mo-1,da))/864e5);
+    $('xline').textContent=md==='12-25'?'¡Feliz Navidad!':dd===1?'Mañana es Navidad':'Faltan '+dd+' días para Navidad'}
+  if(ny){const dd=Math.round((Date.UTC(y+1,0,1)-Date.UTC(y,mo-1,da))/864e5);
+    $('xline').textContent=mo===1?(da===1?'¡Feliz Año Nuevo '+y+'!':'¡Feliz '+y+'!'):md==='12-31'?'¡Hoy es Nochevieja!':dd===1?'Mañana es Año Nuevo':'Faltan '+dd+' días para Año Nuevo '+(y+1)}
   if(n.getSeconds()===0||!toneSet)tone(n);
   if(page===1&&!busy()&&Date.now()-lastTouch>20*6e4)goPage(0);
 };
